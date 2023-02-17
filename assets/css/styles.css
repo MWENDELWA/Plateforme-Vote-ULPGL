@@ -215,3 +215,27 @@ a, li, input, textarea, button {
     max-width: 100%;
 
 }
+
+@media (max-width: 1210px) {
+    .author-wrap .app-img-block .app-info h1{
+        font-size: 40px;
+    }
+    .author-wrap .author-inner  {
+        padding: 0 20px;
+    }
+    .author-wrap .author-inner .content-block .author-tab {
+        padding: 15px;
+    }
+}
+@media screen and (max-width: 1000px){
+    .author-wrap .app-img-block {
+        display: none;
+    }
+    .author-wrap .author-inner {
+        width: 100%;
+
+    }
+    .author-wrap .author-inner .content-block {
+        margin: 70px 0;
+    }
+}
