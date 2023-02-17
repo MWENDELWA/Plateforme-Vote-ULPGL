@@ -75,7 +75,7 @@ a, li, input, textarea, button {
 }
 .author-wrap .author-inner .content-block {
     flex: 1 1 auto;
-    padding-top: 125px;
+    padding-top: 65px;
     padding-bottom: 100px;
     display: flex;
     flex-direction: column;
@@ -99,7 +99,9 @@ a, li, input, textarea, button {
     position: relative;
     z-index: 1;
 }
-
+.author-inner .tab-header .header-item span {
+    font-size: 14px;
+}
 .author-inner .tab-header .active {
     border-bottom: 1px solid var(--app-main-color);
 }
