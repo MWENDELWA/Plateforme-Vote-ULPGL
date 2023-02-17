@@ -1,0 +1,32 @@
+:root {
+    --login-background-color: #F8F8F8;
+    --main-color: #FD0100;
+    --sucss-color: #008C10;
+    --side-menu-color: #293A55;
+
+}
+
+/* Style générale */
+html {
+    box-sizing: border-box;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+}
+
+/* *{
+    font-family: 'Poppins', sans-serif;
+    margin:0; padding:0;
+    box-sizing: border-box;
+    outline: none; border:none;
+    text-decoration: none;
+ } */
+
+
+/* Typography */
+
+
+
+/* Calques (positionnements) */
