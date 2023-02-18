@@ -218,7 +218,7 @@ a, li, input, textarea, button {
 
 @media (max-width: 1210px) {
     .author-wrap .app-img-block .app-info h1{
-        font-size: 40px;
+        font-size: 38px;
     }
     .author-wrap .author-inner  {
         padding: 0 20px;
@@ -236,6 +236,6 @@ a, li, input, textarea, button {
 
     }
     .author-wrap .author-inner .content-block {
-        margin: 70px 0;
+        margin: 20px 0;
     }
 }
