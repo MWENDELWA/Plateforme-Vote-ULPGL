@@ -10,7 +10,13 @@
     <!-- Google fonts  -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
     <!-- Custom css file link  -->
+    <?php if(isset($styles)): ?>
+    <?php foreach($styles as $style):?>
+    <link rel="stylesheet" href="<?= $style?>">
+    <?php endforeach ?>
+    <?php else: ?>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <?php endif ?>
 </head>
 <body>
     <?= $content ?>
