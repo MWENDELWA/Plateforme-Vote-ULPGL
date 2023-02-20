@@ -34,16 +34,74 @@ class Personne {
         return $this->nom;
     }
 
-    /**
-     * Set the value of nom
-     *
-     * @param  string  $nom
-     *
-     * @return  self
-     */ 
     public function setNom(string $nom)
     {
         $this->nom = $nom;
+
+        return $this;
+    }
+
+    public function getPostNom()
+    {
+        return $this->postNom;
+    }
+
+    public function setPostNom(string $postNom)
+    {
+        $this->postNom = $postNom;
+
+        return $this;
+    }
+    public function getIdPers()
+    {
+        return $this->idPers;
+    }
+
+    public function setIdPers(int $idPers)
+    {
+        $this->idPers = $idPers;
+
+        return $this;
+    }
+    public function getPrenom()
+    {
+        return $this->prenom;
+    }
+
+    public function setPrenom(?string $prenom)
+    {
+        $this->prenom = $prenom;
+
+        return $this;
+    }
+    public function getTelephone()
+    {
+        return $this->telephone;
+    }
+    public function setTelephone(?string $telephone)
+    {
+        $this->telephone = $telephone;
+
+        return $this;
+    }
+    public function getEmail()
+    {
+        return $this->email;
+    }
+    public function setEmail(?string $email)
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+    public function getIcone()
+    {
+        return $this->icone;
+    }
+
+    public function setIcone(? string $icone)
+    {
+        $this->icone = $icone;
 
         return $this;
     }

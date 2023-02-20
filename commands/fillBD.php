@@ -25,12 +25,19 @@ for($i=0 ; $i < 100; $i++){
     $faculte = $faker->randomElement(array('FSTA','FMED','DROIT','THEOLOGIE','SANTE'));
     if($faculte == 'FSTA'){
         $promotion=  $faker->randomElement(array('G0','G1','G2','G3','TECH1','TECH2'));
+        if(in_array($promotion,array('G0','G1','G2'))){
+            $filiaire = 'Science de ingenieur Tronc-Commun';
+        }else{
+            $filiaire = $faker->randomElement(array('Genie electrique et informatique','genie civil'));
+        }
     }else if($faculte == 'FMED'){
         $promotion=  $faker->randomElement(array('G1','G2','G3','DOC1','DOC2','DOC3','DOC4'));
+        $filiaire = 'Gynecoloque';
     }else{
         $promotion=  $faker->randomElement(array('G1','G2','G3','L1','L2'));
+        $filiaire = 'Science Sociales';
     }
-    $pdo->exec("INSERT INTO etudiants SET idPers = '{$pdo->lastInsertId()}',matricule='{$faker->unique()->numberBetween(1000,1999)}',faculte='".$faculte."',promotion='".$promotion."'");
+    $pdo->exec("INSERT INTO etudiants SET idPers = '{$pdo->lastInsertId()}',matricule='{$faker->unique()->numberBetween(1000,1999)}',faculte='{$faculte}',promotion='{$promotion}',filiaire='{$filiaire}'");
 }
 /**
  * if you want set an admin in the database copy the code bellow 
@@ -52,4 +59,3 @@ $pdo->exec("INSERT INTO administrateurs SET idPers='{$id}' , password='{$passwor
 $pdo->exec("INSERT INTO status SET nomStatus = 'admin'");
 $pdo->exec("INSERT INTO status SET nomStatus = 'temoin'");
 $pdo->exec("INSERT INTO status SET nomStatus = 'candidat'");
-$pdo->exec("SELECT idPers IN administrateurs");

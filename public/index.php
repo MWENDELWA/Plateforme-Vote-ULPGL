@@ -11,7 +11,7 @@ define('VIEW_PATH', dirname(__DIR__) .'/view');
 define('VIEW_STYLE',dirname(__DIR__).'/assets');
 $router = new Router(VIEW_PATH);
 $router->get("/","user/userlog-in","home")
-        ->post("/user-login","user/userinfo","userinfo")
+        ->match("/user-login","user/userinfo","userinfo")
         ->match("/admin","auth/index","homeAdmin")
         ->get("/admin-sign-up","admin/adminsign-up","signUpAdmin")
         ->get("/admin-login","admin/adminlogin","adminlogin")

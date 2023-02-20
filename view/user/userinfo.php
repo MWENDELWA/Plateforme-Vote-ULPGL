@@ -1,23 +1,21 @@
 <?php
 
 use App\connexion;
+use App\Table\etudiantTable;
 
 $title = "Info Electeur - ivote";
 $styles = ['../assets/css/styles.css','../assets/css/user.css'];
 $matricule = (int)htmlentities($_POST['matricule']);
 if(is_integer($matricule) && $matricule != 0){
-    $pdo = connexion::getPdo();
-    $query = $pdo->query("SELECT personnes.nom ,personnes.postNom,personnes.prenom ,personnes.sexe FROM personnes INNER JOIN etudiants ON 
-    personnes.idPers = etudiants.idPers WHERE etudiants.matricule = $matricule ");
-    $result = $query->fetch(PDO::FETCH_ASSOC);
-    if(!$result){
+    try{
+        $table = new etudiantTable(connexion::getPdo());
+        $etudiant = $table->findEtudiantByMatricule($matricule);
+    }catch(Exception $e){
         http_response_code(301);
         header("Location:".$router->url('home')."?error=matricule not found");
         exit();
     }
 }
-
-
 ?>
     <div class="container">
         <header>
@@ -25,7 +23,7 @@ if(is_integer($matricule) && $matricule != 0){
                 <div class="nav user-name">
                     <span> <i class="fas fa-user-circle"></i></span>
                    <span class="name">
-                        MUMBERE Mwederwa Gloire
+                        <?=$etudiant->getNom()?> <?= $etudiant->getPostNom()?> <?=$etudiant->getPrenom()?>
                     </span>
                 </div>
                 <div class="nav page-name">
@@ -48,11 +46,11 @@ if(is_integer($matricule) && $matricule != 0){
                         </div>
                         <div class="details">
                             <ul>
-                                <li><span>MUMBERE Mwederwa Gloire</span></li>
-                                <li>Matricule: 15325</li>
-                                <li>Faculté: FSTA</li>
-                                <li>Promotion: G3</li>
-                                <li>Filaire: Science de l’ingenieur</li>
+                                <li><span><?= $etudiant->getNom()?> <?= $etudiant->getPostNom()?> <?= $etudiant->getPrenom()?></span></li>
+                                <li>Matricule: <?=$etudiant->getMatricule()?></li>
+                                <li>Faculté: <?= $etudiant->getFaculte()?></li>
+                                <li>Promotion: <?= $etudiant->getPromotion()?></li>
+                                <li>Filaire: <?= $etudiant->getFiliaire()?></li>
                             </ul>
                         </div>
                     </div>

@@ -25,6 +25,7 @@ CREATE TABLE Etudiants(
     matricule INT UNSIGNED NOT NULL , 
     faculte VARCHAR(1500) NOT NULL,
     promotion VARCHAR (10) NOT NULL,
+    filiaire VARCHAR (255) NOT NULL, 
     UNIQUE (matricule),
     PRIMARY KEY matricule,
     CONSTRAINT etudiantContrainte
