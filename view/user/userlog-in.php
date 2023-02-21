@@ -1,4 +1,5 @@
-<?php 
+<?php
+
 $title = "Connexion votant - ivote" ;
 if(!(empty($_GET))){
     if(isset($_GET['error'])){

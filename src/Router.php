@@ -2,6 +2,7 @@
 namespace App;
 
 use App\security\forbiddenException;
+use App\security\voteException;
 
 class Router {
 
@@ -47,6 +48,9 @@ class Router {
             return $this;
         }catch(forbiddenException $e){
             header('Location: '.$router->url('homeAdmin').'?forbidden=1');
+            exit();
+        }catch(voteException $e){
+            header('Location: '.$router->url('home').'?voteException =1');
             exit();
         }
     }

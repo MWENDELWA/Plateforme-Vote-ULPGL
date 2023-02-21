@@ -41,24 +41,27 @@ nav > .nav {
     color: var(--text-color);
 } 
 
+/* start user details design  */
 .user-name {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
     border-bottom: 1px solid #c4c4c4;
 }
 .user-name .name {
+     font-size: 1.1rem;
+    text-transform: capitalize;
     margin-right: 30px;
 }
 .user-name span i {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
 }
 .page-name {
     display: flex;
     align-items: center;
 }
 .page-name p {
+    text-transform: uppercase;
     margin-left: 30px;
 }
 .logo-block .logo {
@@ -77,13 +80,13 @@ nav > .nav {
     background-color: #F3F4F6;
 }
 
-.page-contents .user-info .title {
+.page-contents .user-info .title, .candidates-info .title {
     padding: 1rem;
     background-color: #fff;
     border: 1px solid #E5E5E5;
     box-shadow: 0px 4px 4px rgba(229, 229, 229, 0.25);
 }
-.page-contents .user-info .title .page-title {
+.page-contents .user-info .title .page-title, .candidates-info .title .page-title {
     font-size: 1.4rem;
 }
 .page-contents .user-info .centered-box {
@@ -109,8 +112,6 @@ nav > .nav {
 .user-info .centered-box ul li span {
     font-weight: 700;
 }
-
-
 @media (max-width:991px){
     html{
        font-size: 80%;
@@ -135,3 +136,105 @@ nav > .nav {
     }
     
  }
+/* End user details style */
+
+
+/* Start  vote  style */
+.nav.voter-name {
+    justify-content: space-between;
+}
+.nav.voter-name span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.nav.user-name .name {
+    margin-left: 8px;
+}
+.nav.user-name .election-name {
+    margin-left: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.page-contents .candidates-info{
+    width: 100%;
+    max-width: 1500px;
+    background-color: #F3F4F6;
+}
+.page-contents .box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 30px 0px;
+}
+.page-contents .candidates-info .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-contents .candidates-info .title .time {
+    color: var(--app-sucss-color);
+    font-size: 1.2rem;
+}
+.page-contents .candidates-info .box .centered-box {
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #E5E5E5;
+}
+.page-contents .candidates-info .box .centered-box .candidates-box .candidates{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 20px;
+    text-align: center;
+}
+ .page-contents .candidates-info .box .centered-box  .candidates-box .vote {
+    font-size: 1.2rem;
+    background-color: var(--app-sucss-color);
+    display: inline-block;
+    margin: 15px 120px;
+    width: 30%;
+    text-align: center;
+ }
+ .page-contents .candidates-info .box .centered-box .candidates p {
+    margin: 5px 0px;
+    font-weight: 700;
+    font-size: 1rem;
+ }
+
+ @media (max-width:991px){
+    html {
+        overflow: auto;
+    }
+    .nav .name, .nav p{
+        margin-right: 30px;
+    }
+ }
+ @media (max-width: 675px){
+    .nav.voter-name {
+        justify-content: center;
+        margin: 0;
+    }
+    .nav.voter-name .name {
+        margin: 0;
+        margin-left: 7px;
+    }
+    .nav.user-name .election-name {
+       display: none;
+    }
+    .page-contents .candidates-info .title {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+ }
+/* End vote  style */

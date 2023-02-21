@@ -1,21 +1,30 @@
 <?php
 
+use App\Auth;
 use App\connexion;
 use App\Table\etudiantTable;
 
 $title = "Info Electeur - ivote";
 $styles = ['../assets/css/styles.css','../assets/css/user.css'];
-$matricule = (int)htmlentities($_POST['matricule']);
-if(is_integer($matricule) && $matricule != 0){
-    try{
-        $table = new etudiantTable(connexion::getPdo());
-        $etudiant = $table->findEtudiantByMatricule($matricule);
-    }catch(Exception $e){
-        http_response_code(301);
-        header("Location:".$router->url('home')."?error=matricule not found");
-        exit();
-    }
+if(isset($_POST['matricule'])){
+    $matricule = (int)htmlentities($_POST['matricule']);
+    if(is_integer($matricule) && $matricule != 0){
+        try{
+            $table = new etudiantTable(connexion::getPdo());
+            $etudiant = $table->findEtudiantByMatricule($matricule);
+            Auth::startSession();
+            $_SESSION['authVote'] = $matricule;
+        }catch(Exception $e){
+            http_response_code(301);
+            header("Location:".$router->url('home')."?error=matricule not found");
+            exit();
+        }
 }
+}else{
+    Auth::startSession();
+    Auth::checkVoteAuth();
+}
+
 ?>
     <div class="container">
         <header>
@@ -55,7 +64,7 @@ if(is_integer($matricule) && $matricule != 0){
                         </div>
                     </div>
                 </div>
-                <a  class="btn" href="../template/vote.html">Suivant</a>
+                <a  class="btn" href="<?= $router->url('userVote')?>">Suivant</a>
             </div>
         </main>
     </div>

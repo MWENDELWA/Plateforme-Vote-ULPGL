@@ -15,4 +15,5 @@ $router->get("/","user/userlog-in","home")
         ->match("/admin","auth/index","homeAdmin")
         ->get("/admin-sign-up","admin/adminsign-up","signUpAdmin")
         ->get("/admin-login","admin/adminlogin","adminlogin")
+        ->get('/user-vote',"user/vote","userVote")
         ->run();
