@@ -4,8 +4,7 @@
     --app-main-color: #FD0100;
     --app-sucss-color: #008C10;
     --app-side-menu-color: #293A55;
-    overflow: scroll;
-
+     overflow: scroll;
 }
 
 /* Style générale */
@@ -26,16 +25,17 @@ html {
     line-height: 1;
     overflow: hidden;
 }
+
 .author-wrap {
     width: 100%;
     height: 100vh;
     background-color: var(--app-color-light);
 }
+
 .logo-block img {
-    width: 250px;
-    height: auto;
+    width: 130px;
     display: block;
-    margin: 0 auto;
+    margin: 30px auto;
 }
 ul {
     list-style: none;
@@ -76,7 +76,7 @@ a, li, input, textarea, button {
 }
 .author-wrap .author-inner .content-block {
     flex: 1 1 auto;
-    padding-top: 65px;
+    padding-top: 120px;
     padding-bottom: 100px;
     display: flex;
     flex-direction: column;

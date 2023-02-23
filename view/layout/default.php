@@ -15,6 +15,13 @@
     <?php endif ?>
     <!-- Google fonts  -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+        <!-- Bootstrap links -->
+        <?php if(isset($boostrap)):?>
+        <link href=<?= $boostrap['href']?>
+        rel=<?= $boostrap['rel'] ?>
+        integrity=<?= $boostrap['integrity'] ?> 
+        crossorigin=<?= $boostrap["anonymous"]?>>
+        <?php endif ?>
     <!-- Custom css file link  -->
     <?php if(isset($styles)): ?>
     <?php foreach($styles as $style):?>
@@ -26,5 +33,7 @@
 </head>
 <body>
     <?= $content ?>
+    <?= $pageJavaScript ??""?>
+    <?= $pageScriptFront??""?>
     </body>
 </html>

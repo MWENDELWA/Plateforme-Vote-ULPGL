@@ -12,6 +12,10 @@ $fontAwesome['rel'] =  "stylesheet";
 $fontAwesome['href'] = "https://use.fontawesome.com/releases/v5.8.2/css/all.css";
 $fontAwesome['integrity'] ="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay";
 $fontAwesome['anonymous'] = "anonymous";
+$boostrap['href'] = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" ;
+$boostrap['rel']="stylesheet";
+$boostrap['integrity'] = "sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD";
+$boostrap["anonymous"]="anonymous";
  Auth::startSession();
  Auth::checkVoteAuth();
  $matricule = $_SESSION['authVote'];
@@ -81,12 +85,50 @@ $fontAwesome['anonymous'] = "anonymous";
                                     <?php endforeach ?>
                                     <?php endif?>
                                 </div>
-                                <a  class="btn vote" href="../template/vote.html">choisir</a>
+                                <button class="d-block  btn btn-success mx-auto" id="btnC" data-bs-toggle="modal" data-bs-target="#confirm" href="<?= $candidat->getMatricule()?>" hrefSupp="a">Choisir</button>
                             </div>
                         </div>
                             <?php endforeach ?>
+                    </div>                    
+                </div>
+                <div class="modal" id="confirm" aria-hidden="true" role='modal' aria-modal='false'>
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" aria-labelledby="validation">
+                                    Voulez-vous vraiment choisir les canditat(e)s suivant ? 
+                                </h5>
+                                <button class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                            </div>
+                            <div class="modal-body" aria-describedby="content">
+                                <div class="centered-box">
+                                    <div class="candidates-box">
+                                        <div class="candidates" id="candidates">
+                                          
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <form action="<?=$router->url('storevote') ?>" method = "POST" class="mx-auto">
+                                    <input type="text" name="matriculeVotant" value="<?= $etudiant->getMatricule()?>" style="display: none;">
+                                    <input type="text" id ="matrCand" name="matriculeCandidat" value=" a"style="display: none;">
+                                    <button class="btn btn-success" data-bs-dismiss="modal">Enregistrez votre choix</button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+    <!-- Mon Jquery Link -->
+    <script src="jquery-3.6.3.min.js"></script>
+        <!-- Mon Js Link --> 
+        <script src="candidat.js">
+    </script>
+        <!-- Js Link -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" 
+    crossorigin="anonymous"></script>
+    <?php $pageScriptFront ?>
+    

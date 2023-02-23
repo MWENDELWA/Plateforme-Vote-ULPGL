@@ -2,6 +2,7 @@
 namespace App;
 
 use App\security\forbiddenException;
+use App\security\notAjax;
 use App\security\voteException;
 
 class Router {

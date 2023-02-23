@@ -2,6 +2,7 @@
 namespace App;
 
 use App\security\forbiddenException;
+use App\security\notAjax;
 use App\security\voteException;
 
 class Auth{
@@ -19,7 +20,13 @@ class Auth{
         if(!(isset($_SESSION['authVote']))){
             throw new voteException();
         }
-
+    }
+    public static function checkVoteAuthAjax():bool{
+        Auth::startSession();
+        if(!(isset($_SESSION['authVote']))){
+            return false;
+        }
+        return true;
     }
     public static function startSession(){
         if(session_status()===PHP_SESSION_NONE)
