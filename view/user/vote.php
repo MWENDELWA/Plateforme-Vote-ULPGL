@@ -4,6 +4,7 @@ use App\Table\etudiantTable;
 use App\connexion;
 use App\security\forbiddenElection;
 use App\Table\electionTable;
+use App\Table\voteExprimeTable;
 
 $title = "Elections - ivote";
 $styles = ['../assets/css/styles.css','../assets/css/user.css'];
@@ -16,6 +17,7 @@ $boostrap['href'] = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/cs
 $boostrap['rel']="stylesheet";
 $boostrap['integrity'] = "sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD";
 $boostrap["anonymous"]="anonymous";
+
  Auth::startSession();
  Auth::checkVoteAuth();
  $matricule = $_SESSION['authVote'];
@@ -24,11 +26,33 @@ $boostrap["anonymous"]="anonymous";
     $etudiant = $tableEtudiant->findEtudiantByMatricule($matricule);
     $tableElection = new electionTable(connexion::getPdo());
     $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
+    $electionId = $election->getIdVote();
     /**
      * @var Etudiant
      */
     $candidats = $tableElection->findCandidats($election);
+    $voteExprime = new voteExprimeTable(connexion::getPdo());
+    $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$electionId);
+    if($voteEtudiant == false){
+        $message = htmlentities("vous n'avez pas droit au vote");
+        header('Location:'.$router->url('logout')."?message=$message"."&success=0");
+        exit();
+    }else if($voteEtudiant->getReponse() != null){
+        $message = htmlentities("vous avez deja voter");
+        header('Location:'.$router->url('logout')."?message=$message"."&success=0");
+        exit();
+    }
+    if(!empty($_POST) && isset($_POST['matriculeCandidatVote'])){
+            if($voteEtudiant->getReponse() == null){
+                $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
+                $voteExprime->updateVote($matricule,$electionId,$reponse);
+                $message = "Vote effectuer avec succes";
+                header('Location:'.$router->url('logout')."?message=$message"."&success=1");
+                exit();
+            }
+    }
  }catch(forbiddenElection $e){
+   
     http_response_code(301);
     header("Location:".$router->url('home')."?error=ne peut effectuer un vote");
     exit();
@@ -109,9 +133,8 @@ $boostrap["anonymous"]="anonymous";
                                 </div>
                             </div>
                             <div class="modal-footer">
-                                <form action="<?=$router->url('storevote') ?>" method = "POST" class="mx-auto">
-                                    <input type="text" name="matriculeVotant" value="<?= $etudiant->getMatricule()?>" style="display: none;">
-                                    <input type="text" id ="matrCand" name="matriculeCandidat" value=" a"style="display: none;">
+                                <form action="<?=$router->url('userVote') ?>" method = "POST" class="mx-auto">
+                                    <input type="text" id ="matrCand" name="matriculeCandidatVote" value=" "style="display: none;">
                                     <button class="btn btn-success" data-bs-dismiss="modal">Enregistrez votre choix</button>
                                 </form>
                             </div>

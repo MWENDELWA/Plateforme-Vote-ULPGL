@@ -10,11 +10,13 @@ $whoops->register();
 define('VIEW_PATH', dirname(__DIR__) .'/view');
 define('VIEW_STYLE',dirname(__DIR__).'/assets');
 $router = new Router(VIEW_PATH);
-$router->get("/","user/userlog-in","home")
+$router->match("/","user/userlog-in","home")
         ->match("/user-login","user/userinfo","userinfo")
-        ->match("/admin","auth/index","homeAdmin")
+        ->match("/logout","user/logout","logout")
+        ->match("/admin","admin/index","homeAdmin")
         ->get("/admin-sign-up","admin/adminsign-up","signUpAdmin")
         ->get("/admin-login","admin/adminlogin","adminlogin")
         ->match('/user-vote',"user/vote","userVote")
         ->post('/store-vote','user/test','storevote')
+        ->get('/admin-logout','admin/logoutadmin','adminLogout')
         ->run();

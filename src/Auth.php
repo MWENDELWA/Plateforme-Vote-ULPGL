@@ -21,6 +21,12 @@ class Auth{
             throw new voteException();
         }
     }
+    public static function checkMatriculeAuth(){
+        Auth::startSession();
+        if(!(isset($_SESSION['matricule']))){
+            throw new voteException();
+        }
+    }
     public static function checkVoteAuthAjax():bool{
         Auth::startSession();
         if(!(isset($_SESSION['authVote']))){

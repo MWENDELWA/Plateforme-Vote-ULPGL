@@ -1,6 +1,8 @@
 <?php
 use App\connexion;
 require dirname(__DIR__).'/vendor/autoload.php';
-$faker = Faker\Factory::create('fr_FR');
-$pdo = connexion::getPdo();
-dd($pdo->query("SELECT idPers FROM administrateurs")->fetchAll(PDO::FETCH_ASSOC));
+echo(password_hash("1234",PASSWORD_BCRYPT));
+echo("\n");
+$e =password_hash("9234",PASSWORD_BCRYPT);
+echo("\n");
+dd(password_verify("9234",$e));

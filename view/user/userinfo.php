@@ -3,26 +3,41 @@
 use App\Auth;
 use App\connexion;
 use App\Table\etudiantTable;
+use App\Table\voteExprimeTable;
+use App\Table\electionTable;
 
 $title = "Info Electeur - ivote";
 $styles = ['../assets/css/styles.css','../assets/css/user.css'];
-if(isset($_POST['matricule'])){
-    $matricule = (int)htmlentities($_POST['matricule']);
+Auth::startSession();
+Auth::checkMatriculeAuth();
+if(isset($_SESSION['matricule'])){
+    $matricule = (int)htmlentities($_SESSION['matricule']);
     if(is_integer($matricule) && $matricule != 0){
         try{
             $table = new etudiantTable(connexion::getPdo());
             $etudiant = $table->findEtudiantByMatricule($matricule);
-            Auth::startSession();
-            $_SESSION['authVote'] = $matricule;
+            $tableElection = new electionTable(connexion::getPdo());
+            $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
+            $electionI =(int)$election->getIdVote();
+            $tableVoteExprime = new voteExprimeTable(connexion::getPdo());
+            $voteEtudiant = $tableVoteExprime->findVoteByEtudiant($etudiant->getMatricule(),$election->getIdVote());
+            if($voteEtudiant == false){
+                $tableVoteExprime->exprimeVote($matricule,$electionI);
+                $message = htmlentities(" peut aller voter");
+            }else{
+                $message =htmlentities(" a deja voter");
+                
+                header('Location:'.$router->url('logout')."?message=$message"."&success=0");
+                exit();
+            }
+            
         }catch(Exception $e){
+           
             http_response_code(301);
             header("Location:".$router->url('home')."?error=matricule not found");
             exit();
         }
 }
-}else{
-    Auth::startSession();
-    Auth::checkVoteAuth();
 }
 
 ?>
@@ -64,7 +79,8 @@ if(isset($_POST['matricule'])){
                         </div>
                     </div>
                 </div>
-                <a  class="btn" href="<?= $router->url('userVote')?>">Suivant</a>
+                
+                <a  class="btn" href="<?= $router->url('logout')."?message=$message"."&success=1"?>">Suivant</a>
             </div>
         </main>
     </div>
