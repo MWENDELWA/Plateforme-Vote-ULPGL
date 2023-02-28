@@ -6,67 +6,96 @@
     --app-sucss-color: #008C10;
     --app-side-menu-color: #293A55;
     --text-color: #646769;
-    overflow: scroll;
 
 }
+
 html{
     font-size: 90%;
     overflow-x: auto;
+    
 } 
 
 body {
     background-color: var(--app-side-menu-color);
     color: var(--text-color);
 }
-.details-btn {
-    display: inline-block;
-    background: var(--app-main-color);
-    margin-top: 1rem;
-    color:var(--app-color-light);
-    font-size: 1.3rem;font-family: "Ubuntu", sans-serif;
-
+.button {
+    background-color: var(--app-main-color);
+    font-family: "Poppins", sans-serif;
     font-weight: 300;
-    padding: .7rem 1.5rem;
-    cursor: pointer;
- }
- nav {
-    top:0;
-    left: 0;
- }
-nav > .nav {
+    color: #fff;
+}
+
+ .content-wrap .content {
     width: 100%;
-    height: 45px;
-    background-color: var(--app-color-light);
-    color: var(--text-color);
-} 
+    padding-bottom: 30px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    -webkit-overflow-scrolling: auto;
+}
+.content-wrap .content .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    padding: 15px 30px;
+    -webkit-box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.05);
+    box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #DEE2E6;
+  }
+.content-wrap .content .header .election-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    overflow: hidden;
+}
 
-/* start user details design  */
-.user-name {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    border-bottom: 1px solid #c4c4c4;
-}
-.user-name .name {
-     font-size: 1.1rem;
-    text-transform: capitalize;
-    margin-right: 30px;
-}
-.user-name span i {
-    font-size: 1.5rem;
-}
-.page-name {
+.content-wrap .content .header .right {
     display: flex;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
-.page-name p {
+.content-wrap .content .header .right .uil {
+    font-size: 30px;
+    color: rgba(0, 0, 0, 0.5) !important;
+}
+.content-wrap .content .header .right .profile-name {
+    font-size: 16px;
+    color: #293a55;
+}
+.content-wrap .content .content-nav {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    z-index: 11;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-bottom: 2px solid #d3d3d3;
+  }
+.content-wrap .content .content-nav .nav-title {
+    font-size: 20px;
+    color: #000;
     text-transform: uppercase;
-    margin-left: 30px;
-}
-.logo-block .logo {
-    margin-left: 30px;
 }
 
+.content-wrap .logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.content-wrap  .logo  .vote-logo {
+    width: 150px;
+    object-fit: cover;
+    margin-left: 20px;
+    margin-bottom: 25px;
+
+}
 .page-contents {
     display: flex;
     align-items: center;
@@ -80,29 +109,32 @@ nav > .nav {
     background-color: #F3F4F6;
 }
 
-.page-contents .user-info .title, .candidates-info .title {
+.page-contents .user-info .title, 
+.candidates-info .title {
     padding: 1rem;
     background-color: #fff;
     border: 1px solid #E5E5E5;
     box-shadow: 0px 4px 4px rgba(229, 229, 229, 0.25);
 }
-.page-contents .user-info .title .page-title, .candidates-info .title .page-title {
+.page-contents .user-info .title .page-title, 
+.candidates-info .title .page-title {
     font-size: 1.4rem;
+    font-weight: 400;
 }
 .page-contents .user-info .centered-box {
     background-color: #fff;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: 25px;
     margin: 70px 50px;
-    padding: 20px;
+    padding: 35px;
 }
 .page-contents .user-info .centered-box .user-image{
-    padding: 40px;
+    padding: 30px;
     background-color: #EAEAEC;
 }
-.page-contents .user-info .centered-box .user-image i{
+.page-contents .user-info .centered-box .user-image  .uil {
     font-size: 7rem;
 }
 .page-contents .user-info .centered-box  .details ul > li{
@@ -112,25 +144,44 @@ nav > .nav {
 .user-info .centered-box ul li span {
     font-weight: 700;
 }
+
+.page-contents .details-btn {
+    display: inline-block;
+    background: var(--app-main-color);
+    margin-top: 30px;
+    padding: .9rem 1.5rem;
+    cursor: pointer;
+ }
 @media (max-width:991px){
     html{
-       font-size: 80%;
+       font-size: 75%;
     }
-    .nav {
+    .content-wrap .content .header,
+    .content-wrap .content .content-nav {
         justify-content: center;
-        margin: 0;
     }
-    .nav .name, .nav p{
-        margin: 0;
+    .content-wrap .content .header .election-name {
+        display: none;
     }
-    .logo-block .logo {
-        margin: 0 auto;
-        width: 200px;
+    .content-wrap .content .content-nav .nav-title {
+        font-size: 18px;
+    }
+    .content-wrap .logo .vote-logo {
+       margin: 0 auto 30px;
+    }
+    .page-contents .user-info .title {
+        text-align: center;
+        font-size: 1rem;
+
+    }
+    .page-contents .user-info .title, 
+    .candidates-info .title .page-title, .time{
+        margin-bottom: 0;
     }
     .page-contents .user-info .centered-box {
         flex-direction: column;
         text-align: center;
-        gap: 7px;
+        gap: 10px;
         margin: 25px 30px;
         padding: 10px;
     }
@@ -227,25 +278,11 @@ nav > .nav {
     html {
         overflow: auto;
     }
-    .nav .name, .nav p{
-        margin-right: 30px;
-    }
  }
  @media (max-width: 675px){
-    .nav.voter-name {
-        justify-content: center;
-        margin: 0;
-    }
-    .nav.voter-name .name {
-        margin: 0;
-        margin-left: 7px;
-    }
-    .nav.user-name .election-name {
-       display: none;
-    }
     .page-contents .candidates-info .title {
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: space-evenly;
         gap: 5px;
     }
  }
