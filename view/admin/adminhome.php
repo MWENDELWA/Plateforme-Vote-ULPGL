@@ -1,3 +1,9 @@
+<?php
+$title = 'AdminHome - ivote';
+$styles = ['../assets/css/admin.css','../assets/css/styles.css'];
+$hrefFavcon = '../assets/img/favicon.jpg';
+$scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

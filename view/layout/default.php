@@ -7,6 +7,10 @@
     <title><?= $title ?? ''?></title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="<?= $hrefFavcon ?? ''?>">
+    <!-- scout Icone-->
+    <?php if(isset($scoutIcon)):?>
+        <link rel="stylesheet" href="<?= $scoutIcon?>">
+    <?php endif;?>
     <?php if(isset($fontAwesome)):?>
         <!-- Font awesome -->
     <link rel="<?= $fontAwesome['rel']?>" href="<?= $fontAwesome['href']?>"
