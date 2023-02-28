@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer élection - ivote</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/img/favicon.jpg">
+    <!-- Scout icon-->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <!-- Google fonts  -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&family=Ubuntu:wght@300;400;700&display=swap" 
+    rel="stylesheet">
+    <!-- Custom css file link  -->
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <div class="content-wrap">
+        <div class="sidebar">
+            <div class="logo">
+                <a href="adminhome.html">
+                    <img src="../assets/img/app-logo.png" alt="logo">
+                </a>
+            </div>
+            <div class="nav">
+                <div class="nav-block">
+                    <div class="nav-title">Votre compte</div>
+                    <div class="nav-items">
+                        <div class="nav-item active">
+                            <a href="#">
+                                <span class="uil uil-dashboard"></span>
+                                Dashboard
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="#">
+                                <span class="uil uil-user"></span>
+                                Détail du compte
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="#">
+                                <span class="uil uil-archive"></span>
+                                Historique
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="#">
+                                <span class="uil uil-envelope-exclamation"></span>
+                                suppoort
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="#">
+                                <span class="uil uil-signout"></span>
+                                Deconnexion
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="header">
+                <div class="uil uil-bars mobile-nav-button"></div>
+                <!-- For mobile nav-->
+                <div class="page-role">Constructeur d'élections</div>
+                <div class="right">
+                    <span class="uil uil-user-circle"></span>
+                    <div class="header-profile">
+                        <div class="profile-name">
+                            JOMO Kinyata
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-nav">
+                <div class="nav-title">AJOUTER UNE ÉLECTION</div>
+                <div></div>
+            </div>
+            <div class="content-inner">
+                <div class="election-block">
+                    <div class="content-row">
+                        <div class="content-col large">
+                            <div class="form-wrap">
+                                <div class="form-inner">
+                                    <form id="form-setting" action="election-overview.html" method="post">
+                                        <div class="form-item">
+                                            <div class="title">Titre</div>
+                                            <div class="info">
+                                                <input type="text" placeholder="ex, Porte parole des étudiants" name="election-name" value="" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-item">
+                                            <div class="title">Décrivez brièvement votre élection</div>
+                                            <div class="info">
+                                                <textarea id="election_description" name="election_description" rows="7"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-item">
+                                            <div class="title">Date de démarrage</div>
+                                            <div class="info">
+                                                <input type="datetime-local" name="election-start-date" value="" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-item">
+                                            <div class="title">Date d'achèvement</div>
+                                            <div class="info">
+                                                <input type="datetime-local" name="election-start-date" value="" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-item">
+                                            <button type="submit" class="button save-form">
+                                                <span class="uil uil-check"></span>
+                                                Créer l'élection
+                                            </button>
+                                            <button class="button">
+                                                <a href="create-election.html">Annuler</a>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
