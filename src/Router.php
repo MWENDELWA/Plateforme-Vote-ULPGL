@@ -1,6 +1,7 @@
 <?php 
 namespace App;
 
+use App\security\forbiddenElection;
 use App\security\forbiddenException;
 use App\security\notAjax;
 use App\security\voteException;
@@ -52,6 +53,9 @@ class Router {
             exit();
         }catch(voteException $e){
             header('Location: '.$router->url('home').'?voteException =1');
+            exit();
+        }catch(forbiddenElection $e){
+            header('Location: '.$router->url('error'));
             exit();
         }
     }

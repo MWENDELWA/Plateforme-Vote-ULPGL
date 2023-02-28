@@ -1,22 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdminHome - ivote</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/img/favicon.jpg">
-    <!-- Scout icon-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <!-- Google fonts  -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&family=Ubuntu:wght@300;400;700&display=swap" 
-    rel="stylesheet">
-    <!-- Custom css file link  -->
-    <link rel="stylesheet" href="../assets/css/admin.css">
-    <link rel="stylesheet" href="../assets/css/styles.css">
-</head>
-<body>
+<?php
+$title = 'Visualisation election';
+$styles = ['../assets/css/admin.css','../assets/css/styles.css'];
+$hrefFavcon = '../assets/img/favicon.jpg';
+$scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
+use App\Auth;
+use App\connexion;
+use App\Table\electionTable;
+use App\Table\etudiantTable;
+use App\Table\personneTable;
+Auth::checkAuth();
+$table = new personneTable(connexion::getPdo());
+$admin = $table->findPerson((int)$_SESSION['auth']);
+$electionTable = new electionTable(connexion::getPdo());
+$id = (int)$params['id'];
+$election = $electionTable->findElectionById($id);
+$candidat = count($electionTable->findCandidats($election));
+$date = new DateTimeImmutable((string)$election->getDateDebut());
+$dateFin = new DateTimeImmutable((string)$election->getDateFin());
+$etudiantTable = new etudiantTable(connexion::getPdo());
+$numberEtudiant = $etudiantTable->numberEtudiant();
+?>
     <div class="content-wrap">
         <div class="sidebar">
             <div class="logo">
@@ -106,7 +109,7 @@
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>
@@ -119,12 +122,12 @@
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->
-                <div class="page-role">Porte Parole (PP)</div>
+                <div class="page-role"><?=$election->getDesignation()?></div>
                 <div class="right">
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                            JOMO Kinyata
+                        <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
                         </div>
                     </div>
                 </div>
@@ -145,17 +148,17 @@
                                 <!-- <div class="label-wrap">
                                     <div class="label live">En direct</div>
                                 </div> -->
-                                <div class="title">Nom de l'institution et poste</div>
+                                <div class="title"><?= $election->getDesignation()?></div>
                                 <div class="name-info">
                                     <div class="name">
                                         <span>ULPGL</span>
-                                        Election du porte parole
+                                         <?= $election->getDescription()?>
                                     </div>
                                     <div class="date-wrap right">
                                         <div id="current-time" class="time">
-                                            10:30:25
+                                            <?= date('H:i:s')?>
                                         </div>
-                                        <div class="date">le 10 Fév 2023</div>
+                                        <div class="date"><?= "le ".date('d-m-Y')?></div>
                                     </div>
                                 </div>
                             </div>
@@ -163,8 +166,8 @@
                                 <div class="title">Date de début du scrutin</div>
                                 <div class="info">
                                     <div class="date-wrap">
-                                        <div class="time">10:30</div>
-                                        <div class="date">le 10 Fév 2023</div>
+                                        <div class="time"><?= $date->format('H:i:s')?></div>
+                                        <div class="date"><?= "le ".$date->format('d-m-Y') ?></div>
                                     </div>
                                 </div>
                             </div>
@@ -172,8 +175,8 @@
                                 <div class="title">Date de fin du scrutin</div>
                                 <div class="info">
                                     <div class="date-wrap">
-                                        <div class="time">12:30</div>
-                                        <div class="date">le 10 Fév 2023</div>
+                                        <div class="time"><?=$dateFin->format('H:i:s')?></div>
+                                        <div class="date"><?= "le ".$dateFin->format('d-m-Y') ?></div>
                                     </div>
                                 </div>
                             </div>
@@ -186,7 +189,7 @@
                                     </a>
                                 </div>
                                 <div class="title">Nombre total des électeurs</div>
-                                <div class="number">300</div>
+                                <div class="number"><?= $numberEtudiant['electeurs']?></div>
                             </div>
                             <div class="content-col small">
                                 <div class="control-btns">
@@ -204,7 +207,7 @@
                                     </a>
                                 </div>
                                 <div class="title">Nombre total des candidats</div>
-                                <div class="number">3</div>
+                                <div class="number"><?= $candidat?></div>
                             </div>
                         </div>
                     </div>

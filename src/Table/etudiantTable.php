@@ -51,4 +51,12 @@ class etudiantTable extends Table{
         }
         return $etudiants;
     }
+    public function numberEtudiant()
+    {
+        $query= $this->pdo->prepare("SELECT COUNT(matricule) AS electeurs FROM etudiants");
+        $query->execute();
+        $query->setFetchMode(PDO::FETCH_ASSOC);
+        $result =  $query->fetch();
+        return $result;
+    }
 }

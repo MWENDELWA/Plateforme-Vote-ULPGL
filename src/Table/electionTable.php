@@ -36,4 +36,27 @@ class electionTable extends Table{
         }
         return $etudiants;
     }
+    public function createElection($nom,$description,$dateDebut,$dateFin)
+    {
+         $this->pdo->exec("INSERT INTO election SET designation ='{$nom}',dateDebut='{$dateDebut->format('Y-m-d H:i:s')}',dateFin='{$dateFin->format('Y-m-d H:i:s')}',etat='En construction',description='{$description}'");    
+    }
+    public function findAllElection()
+    {
+        $query= $this->pdo->prepare("SELECT * FROM election  ORDER BY idVote DESC LIMIT 6");
+        $query->execute();
+        $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
+        $results = $query->fetchAll();
+         return $results;
+    }
+    public function findElectionById(int $id): ?Election
+    {
+        $query = $this->pdo->prepare("SELECT * FROM election WHERE election.idVote=:id");
+        $query->execute(['id'=>$id]);
+        $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
+        $result = $query->fetch();
+        if($result == false){
+            throw new forbiddenElection();
+        }
+        return $result;
+    }
 }

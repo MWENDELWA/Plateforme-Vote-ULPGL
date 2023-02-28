@@ -24,6 +24,10 @@ class Election{
      * @var string
      */
     private $etat;
+    /**
+     * @var string
+     */
+    private $description;
     
     public function getIdVote()
     {
@@ -67,6 +71,26 @@ class Election{
     public function setDateFin(DateTime $dateFin)
     {
         $this->dateFin = $dateFin;
+
+        return $this;
+    }
+    public function getEtat()
+    {
+        return $this->etat;
+    }
+    public function setEtat(string $etat)
+    {
+        $this->etat = $etat;
+
+        return $this;
+    }
+    public function getDescription()
+    {
+        return $this->description;
+    }
+    public function setDescription(string $description)
+    {
+        $this->description = $description;
 
         return $this;
     }

@@ -13,7 +13,7 @@ use App\Table\userTable;
                 if(password_verify($_POST['password'],$u->getPassword())==true){
                       session_start();
                       $_SESSION['auth'] = $u->getIdPers();
-                      header("Location: ".$router->url('adminlogin'));
+                      header("Location: ".$router->url('adminhome'));
                       exit();
                 }
                 

@@ -1,22 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration élection - ivote</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/img/favicon.jpg">
-    <!-- Scout icon-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <!-- Google fonts  -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&family=Ubuntu:wght@300;400;700&display=swap" 
-    rel="stylesheet">
-    <!-- Custom css file link  -->
-    <link rel="stylesheet" href="../assets/css/admin.css">
-    <link rel="stylesheet" href="../assets/css/styles.css">
-</head>
-<body>
+<?php
+$title = 'Administration élection - ivote';
+$styles = ['../assets/css/admin.css','../assets/css/styles.css'];
+$hrefFavcon = '../assets/img/favicon.jpg';
+$scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
+use App\Auth;
+use App\connexion;
+use App\Table\electionTable;
+use App\Table\personneTable;
+Auth::checkAuth();
+$table = new personneTable(connexion::getPdo());
+$admin = $table->findPerson((int)$_SESSION['auth']);
+$electionTable = new electionTable(connexion::getPdo());
+$elections = $electionTable->findAllElection();
+?>
     <div class="content-wrap">
         <div class="sidebar">
             <div class="logo">
@@ -53,7 +49,7 @@
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>
@@ -71,7 +67,7 @@
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                            JOMO Kinyata
+                        <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
                         </div>
                     </div>
                 </div>
@@ -79,7 +75,7 @@
             <div class="content-nav">
                 <div class="nav-title">Dashboard</div>
                 <div class="nav-btns">
-                    <a href="create-election.html" class="nav-btn button">
+                    <a href="<?= $router->url('adminCreateElection')?>" class="nav-btn button">
                         <span class="uil uil-plus"></span>
                         Ajouter une Nouvelle Élection
                     </a>
@@ -94,15 +90,16 @@
                     </ul>
                     <!-- Contents of the page -->
                     <div class="tabs-body">
+                        <?php foreach($elections as $election):?>
                         <div class="content-row">
-                            <a href="election-overview1.html" class="content-col smallest">
+                            <a href="<?= $router->url('viewelection',['id'=>$election->getIdVote()])?>" class="content-col smallest">
                                 <div class="election-block">
                                     <div class="label-wrap">
                                         <!-- When election launch chamge en construction to En direct -->
                                         <div class="label live">En construction</div>
                                     </div>
-                                    <div class="name">Porteparole (PP)</div>
-                                    <div class="description">Election du porte parole des étudiants ULPGL</div>
+                                    <div class="name"><?= $election->getDesignation()?></div>
+                                    <div class="description"><?= $election->getDescription()?></div>
                                     <div class="progress-wrap">
                                         <div class="status">
                                             <span>100%</span>
@@ -113,16 +110,15 @@
                                         </div>
                                     </div>
                                     <div class="date">
-                                        <div class="start">2023-02-10 17:00</div>
-                                        <div class="end"> 2023-03-12 17:00</div>
+                                        <div class="start"><?= $election->getDateDebut()?></div>
+                                        <div class="end"> <?= $election->getDateFin()?></div>
                                     </div>
                                 </div>
                             </a>
                         </div>
+                        <?php endforeach ?>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</body>
-</html>

@@ -3,26 +3,17 @@ $title = 'AdminHome - ivote';
 $styles = ['../assets/css/admin.css','../assets/css/styles.css'];
 $hrefFavcon = '../assets/img/favicon.jpg';
 $scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdminHome - ivote</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/img/favicon.jpg">
-    <!-- Scout icon-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <!-- Google fonts  -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&family=Ubuntu:wght@300;400;700&display=swap" 
-    rel="stylesheet">
-    <!-- Custom css file link  -->
-    <link rel="stylesheet" href="../assets/css/admin.css">
-    <link rel="stylesheet" href="../assets/css/styles.css">
-</head>
-<body>
+use App\Auth;
+use App\connexion;
+use App\Table\personneTable;
+use App\Table\userTable;
+
+    $title = "AdminHome - ivote";
+    Auth::checkAuth();
+     $table = new personneTable(connexion::getPdo());
+     $admin = $table->findPerson((int)$_SESSION['auth']);
+     
+    ?>
     <div class="content-wrap">
         <div class="sidebar">
             <div class="logo">
@@ -59,7 +50,7 @@ $scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>
@@ -77,7 +68,7 @@ $scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                            JOMO Kinyata
+                            <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
                         </div>
                     </div>
                 </div>
@@ -85,7 +76,7 @@ $scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
             <div class="content-nav">
                 <div class="nav-title">Dashboard</div>
                 <div class="nav-btns">
-                    <a href="create-election.html" class="nav-btn button">
+                    <a href="<?= $router->url('adminCreateElection')?>" class="nav-btn button">
                         <span class="uil uil-plus"></span>
                         Ajouter une Nouvelle Élection
                     </a>
@@ -103,5 +94,3 @@ $scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
             </div>
         </div>
     </div>
-</body>
-</html>

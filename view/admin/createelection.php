@@ -1,22 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer élection - ivote</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/img/favicon.jpg">
-    <!-- Scout icon-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <!-- Google fonts  -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&family=Ubuntu:wght@300;400;700&display=swap" 
-    rel="stylesheet">
-    <!-- Custom css file link  -->
-    <link rel="stylesheet" href="../assets/css/admin.css">
-    <link rel="stylesheet" href="../assets/css/styles.css">
-</head>
-<body>
+<?php
+$title = 'Créer élection - ivote';
+$styles = ['../assets/css/admin.css','../assets/css/styles.css'];
+$hrefFavcon = '../assets/img/favicon.jpg';
+$scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
+use App\Auth;
+use App\connexion;
+use App\Table\electionTable;
+use App\Table\personneTable;
+    Auth::checkAuth();
+     $table = new personneTable(connexion::getPdo());
+     $admin = $table->findPerson((int)$_SESSION['auth']);
+     if(!empty($_POST)){
+        $nom = htmlentities($_POST['nom']); 
+        $description =htmlentities($_POST['description']);
+        $dateDebut =htmlentities($_POST['dateDebut']);
+        $dateFin  =htmlentities($_POST['dateFin']);
+        $dateDebut = new DateTimeImmutable($dateDebut);
+        $dateFin = new DateTimeImmutable($dateFin);
+        if(strtotime($dateDebut->format('Y-m-d H:i:s')) < strtotime($dateFin->format('Y-m-d H:i:s'))){
+            $election = new electionTable(connexion::getPdo());
+            $election->createElection($nom,$description,$dateDebut,$dateFin);
+            http_response_code(200);
+            header('Location: '.$router->url('electionoverview'));
+            exit();
+        }else{
+            $error = "vous avez mal specifier votre date";
+        }
+     }
+     
+?>
     <div class="content-wrap">
         <div class="sidebar">
             <div class="logo">
@@ -53,7 +65,7 @@
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>
@@ -71,7 +83,7 @@
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                            JOMO Kinyata
+                        <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
                         </div>
                     </div>
                 </div>
@@ -86,29 +98,34 @@
                         <div class="content-col large">
                             <div class="form-wrap">
                                 <div class="form-inner">
-                                    <form id="form-setting" action="election-overview.html" method="post">
+                                    <form id="form-setting" action="<?= $router->url('adminCreateElection')?>" method="post">
+                                       <?php if(isset($error)):?>
+                                        <div style="color:red">
+                                            <p><?= $error ?></p>
+                                        </div>
+                                       <?php endif ?>
                                         <div class="form-item">
                                             <div class="title">Titre</div>
                                             <div class="info">
-                                                <input type="text" placeholder="ex, Porte parole des étudiants" name="election-name" value="" required>
+                                                <input type="text" placeholder="ex, Porte parole des étudiants" name="nom" value="" required>
                                             </div>
                                         </div>
                                         <div class="form-item">
                                             <div class="title">Décrivez brièvement votre élection</div>
                                             <div class="info">
-                                                <textarea id="election_description" name="election_description" rows="7"></textarea>
+                                                <textarea id="election_description" name="description" rows="7"></textarea>
                                             </div>
                                         </div>
                                         <div class="form-item">
                                             <div class="title">Date de démarrage</div>
                                             <div class="info">
-                                                <input type="datetime-local" name="election-start-date" value="" required>
+                                                <input type="datetime-local" name="dateDebut" value="" required>
                                             </div>
                                         </div>
                                         <div class="form-item">
                                             <div class="title">Date d'achèvement</div>
                                             <div class="info">
-                                                <input type="datetime-local" name="election-start-date" value="" required>
+                                                <input type="datetime-local" name="dateFin" value="" required>
                                             </div>
                                         </div>
                                         <div class="form-item">
@@ -117,7 +134,7 @@
                                                 Créer l'élection
                                             </button>
                                             <button class="button">
-                                                <a href="create-election.html">Annuler</a>
+                                                <a href="<?= $router->url('adminCreateElection')?>">Annuler</a>
                                             </button>
                                         </div>
                                     </form>
@@ -129,5 +146,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>
