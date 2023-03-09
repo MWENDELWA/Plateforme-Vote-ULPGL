@@ -19,6 +19,18 @@ html {
     text-decoration: none;
     cursor: pointer;
 }
+.button-1 {
+    background-color: var(--app-side-menu-color);
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 0px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 
  /* General styles */
 .content-wrap {
@@ -176,7 +188,6 @@ html {
     font-size: 16px;
     color: #293a55;
 }
-
 .content-wrap .content .content-nav {
     background-color: #ffffff;
     padding: 15px 30px;
@@ -187,7 +198,7 @@ html {
     flex-wrap: wrap;
     justify-content: space-between;
     border-bottom: 2px solid #d3d3d3;
-  }
+}
 .content-wrap .content .content-nav .nav-title {
     font-size: 20px;
     color: #000;
@@ -204,8 +215,14 @@ html {
     border-radius: 0px;
     text-decoration: none;
 }
+.content-wrap .content .content-nav-box  {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
 
-  .content-wrap .content .content-inner {
+.content-wrap .content .content-inner {
     margin-top: 50px;
     padding: 0 30px;
     display: flex;
@@ -248,10 +265,12 @@ html {
 /* ------------- Election creation form -----------------*/
 .content-wrap .content .content-inner .content-row {
     display: flex;
+    gap: 30px;
 }
 
 .content-wrap .content .content-inner .content-row .content-col.large {
     width: 100%;
+    box-shadow: none;
 }
 .content-wrap .content .content-inner .content-row .content-col {
     padding: 30px 20px;
@@ -259,6 +278,11 @@ html {
     background-color: #ffffff;
     box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.05);
     border: 1px solid #DEE2E6;
+    position: relative;
+}
+.content-wrap .content .content-inner .content-row .content-col .form-wrap .form-inner .form-col {
+    padding: 20px;
+    border: 1px solid #dedede;
 }
 .content-wrap .content .content-inner .form-wrap .form-inner .form-item {
     margin-top: 20px;
@@ -273,10 +297,19 @@ html {
     color: #5d5d5d;
     margin-top: 20px;
 }
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="radio"] {
+    display: inline-block;
+    min-height: 1rem;
+    min-width: 1rem;
+    vertical-align: middle;
+}
+
 .content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="text"], 
 .content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="number"], 
 .content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="email"], 
-.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="datetime-local"] {
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="password"],
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info input[type="datetime-local"],
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info select {
     border: 1px solid #DEE2E6;
     align-items: center;
     background: #f3f3f3;
@@ -302,6 +335,30 @@ html {
     font-family: "Ubuntu", sans-serif;
     z-index: 1;
     resize: none;
+}
+   /* Style form radio buttons chice */
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info.choice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info.choice label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item .info.choice label + label {
+    margin-left: 15px;
+}
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item.column {
+    display: flex;
+    width: 100%;
+}
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item.column .item {
+    flex: 1 1 auto;
+}
+.content-wrap .content .content-inner .form-wrap .form-inner .form-item.column .item + .item {
+    margin-left: 20px;
 }
 .content-wrap .content .content-inner .form-wrap .form-inner .form-item .button + .button
 {
@@ -336,7 +393,6 @@ html {
     -webkit-transition: 0.2s;
     -o-transition: 0.2s;
     transition: 0.2s;
-    margin-bottom: 30px;
     position: relative;
 }
 @media screen and (min-width: 1366px) {
@@ -432,7 +488,7 @@ html {
 /* ------------- Election Administration end -----------------*/
 
 /* ------------- Election overview  -----------------*/
-.content-wrap .content .content-inner .content-row .content-col, 
+.content-wrap .content .content-inner .content-row .content-col.middle, 
 .content-wrap .content .content-inner .statistic-block .content-row .content-col {
     position: relative;
 }
@@ -481,8 +537,8 @@ html {
     top: 10px;
     right: 10px;
 }
-.content-wrap .content .content-inner .dashboard-block .tabs-body .election-block .label-wrap .label.live, 
-.content-wrap .content .content-inner .content-row .content-col .label-wrap .label.live  {
+.content-wrap .content .content-inner .dashboard-block .tabs-body .election-block .label-wrap .label.build, 
+.content-wrap .content .content-inner .content-row .content-col .label-wrap .label.build  {
     background-color: #4aacdf;
     color: #fff !important;
     text-decoration: none;
@@ -564,4 +620,385 @@ html {
 }
 
 /* ------------- Election overview end -----------------*/
+
+/* ------------- Admin Support  -----------------*/
+.doc {
+    width: 100%;
+    max-width: 698px;
+    margin: 0 auto;
+}
+.serch-doc {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #f1f1f1;
+    position: relative;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 15px;
+}
+.serch-doc .serchform-input-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.serch-doc .serchform-input-wrap span {
+    margin-left: 15px;
+    fill: #0a0002;
+}
+.serch-doc .serchform-input-wrap .search-doc-field {
+    width: 100%;
+    background: none;
+    color: #595959;
+    font-size: 1em;
+    padding: 0 15px;
+    border: none;
+    box-shadow: none;
+    position: relative;
+    outline: 0;
+    margin: 0;
+    box-shadow: none !important;
+}
+.doc-category-wrap {
+    margin: 20px auto 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 30px;
+}
+.doc-category-wrap .doc-single-cat-wrap {
+    background-color: #fff;
+    flex: 1 1 30%;
+    margin: 40px;
+    padding: 20px;
+    box-shadow: 0 10px 100px 0 rgba(40, 47, 98, 0.08);
+}
+.doc-category-wrap .doc-single-cat-wrap .docs-title {
+    padding: 10px 10px 20px;
+    border-bottom: 2px solid #000 !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.doc-category-wrap .doc-single-cat-wrap .docs-title .doc-title-name {
+    font-size: 18px;
+}
+.doc-category-wrap .doc-single-cat-wrap .docs-title .doc-title-count {
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.doc-category-wrap .doc-single-cat-wrap .docs-title .doc-title-count span{
+    background-color: rgba(255, 0, 0,0.44);
+    border-color: #ffffff;
+    border-style: none;
+    text-align: center;
+    border-radius: 50%;
+    width: 19px;
+    height: 19px;
+    border-width: 0px;
+    padding:2px;
+}
+.doc-category-wrap .doc-single-cat-wrap .doc-item-container {
+    padding: 20px;
+}
+.doc-category-wrap .doc-single-cat-wrap .doc-item-container ul li {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.doc-category-wrap .doc-single-cat-wrap .doc-item-container ul li span {
+    font-size: 18px;
+    color: #001e05;
+}
+.doc-category-wrap .doc-single-cat-wrap .doc-item-container ul li a:hover {
+    color: #293A55;
+}
+/* ------------- Admin Support end -----------------*/
+
+/* Setting style start  */
+.setting-block .setting-tabs {
+    display: flex;
+    border: 1px solid #DEE2E6;
+    box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.05);
+}
+.content-inner .setting-block .setting-tabs .tabs-head {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    max-width: 300px;
+    width: 100%;
+    background: #ffffff;
+}
+.content-inner .setting-block .setting-tabs .tabs-head .head-item {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+.content-inner .setting-block .setting-tabs .tabs-head .head-item a {
+    font-size: 16px;
+    color: #000;
+    text-decoration: none;
+    font-weight: 400;
+    min-height: 50px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+}
+.content-inner .setting-block .setting-tabs .tabs-head  .head-item.state-active a {
+    background-color: var(--app-main-color);
+    color: #fff;
+}
+.content-inner .setting-block .setting-tabs .tabs-head .head-item::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    border-bottom: 1px solid #DEE2E6;
+    bottom: -1px;
+    left: 0;
+}
+
+.content-inner .setting-block .setting-tabs .tabs-body {
+    border-left: 1px solid #DEE2E6;
+    width: 100%;
+    background: #ffffff;
+}
+.content-inner .setting-block .setting-tabs .tabs-body .content-row .content-col {
+    border: none;
+}
+.content-inner .setting-block .setting-tabs .tabs-body .content-row .content-col > .title {
+    font-size: 22px;
+    color: #000;
+    font-weight: 600;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dedede;
+}
+.content-inner .setting-block .setting-tabs .tabs-body .content-row .content-col > .discription {
+    font-size: 16px;
+    line-height: 22px;
+    color: #5d5d5d;
+    margin-top: 15px
+}
+.content-inner .setting-block .setting-tabs .tabs-body .content-row .content-col .form-wrap .form-item.result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.content-inner .setting-block .setting-tabs .tabs-body .content-row .content-col .form-wrap .form-item-delete {
+    padding: 8px 10px;
+    display: inline-block;
+    border: 1px solid #cacaca;
+    color: #5d5d5d;
+    font-size: 16px;
+    font-family: "Proxima-Nova";
+    z-index: 1;
+    background: white;
+}
+.content-inner .setting-block .setting-tabs .tabs-body .content-row .content-col .form-wrap .delete-validation-block {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+/* Setting style end  */
+
+/* Position style  */
+.content-wrap .content .content-inner .content-table-wrap {
+    box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid #DEE2E6;
+    background: #ffffff;
+}
+.content-wrap .content .content-inner .content-table {
+    box-sizing: border-box;
+    width: 100%;
+    border-collapse: inherit;
+}
+table {
+    border-spacing: 0;
+}
+.content-wrap .content .content-inner .content-table thead {
+    background: #2a3a54;
+}
+.content-wrap .content .content-inner .content-table thead tr th {
+    padding: 15px 20px;
+    font-size: 16px;
+    color: #ffffff;
+    text-align: left;
+}
+.content-wrap .content .content-inner .content-table thead tr > .text-center {
+    text-align: center !important;
+}
+.content-wrap .content .content-inner .content-table thead + tbody tr td {
+    border-top: 1px solid #DEE2E6;
+}
+.content-wrap .content .content-inner .content-table tbody tr td {
+    vertical-align: middle;
+    padding: 8px 20px;
+    padding-right: 20px;
+    padding-left: 20px;
+    font-size: 16px;
+    color: #2d2d2d;
+}
+.content-wrap .content .content-inner .content-table tbody tr .text-center {
+    text-align: center !important;
+}
+.content-wrap .content .content-inner .content-table tbody tr .action-btns .dropdown-btns .dropdown-btn {
+    width: 35px;
+    border-radius: 2px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(174, 182, 185, 0.3);
+    margin: 0 auto;
+    cursor: pointer;
+}
+.content-wrap .content .content-inner .content-table tbody tr .action-btns .dropdown-btns .dropdown-btn > div {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #293A55;
+}
+.content-wrap .content .content-inner .content-table tbody tr .action-btns .dropdown-btns .dropdown-btn > div + div {
+    margin-left: 3px;
+}
+.content-wrap .content .content-inner .content-table thead tr th + th,
+.content-wrap .content .content-inner .content-table thead + tbody tr td {
+    border-left: 1px solid #DEE2E6;
+}
+.content-wrap .content .content-inner .content-table thead + tbody tr:hover {
+    background-color: #DEE2E6;
+}
+.content-wrap .content .content-inner .content-table thead + tbody tr .reduce-width,
+.content-wrap .content .content-inner .content-table thead + tbody tr .action-btns { 
+    width: 100px;
+}
+.content-wrap .content .content-inner .content-table tbody tr:nth-child(2n) {
+    background: #f4f6f9;
+}
+.content-wrap .content .content-inner .pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-top-color: rgb(222, 226, 230);
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-top: none;
+    min-height: 37px;
+}
+.content-wrap .content .content-inner .pagination-wrap .pagination-text {
+    flex: 1 1 auto;
+    font-size: 16px;
+    padding: 0 20px;
+}
+/* Poition style end  */
+
+/* Candidate style  start */
+.content-nav-candidates .content-nav-box .filter-block .form-control {
+    border: 1px solid #DEE2E6;
+    align-items: center;
+    background: #f3f3f3;
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    outline: none;
+    color: #5d5d5d;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: "Ubuntu", sans-serif;
+    z-index: 1;
+}
+
+.content-nav-candidates .content-nav-box .filter-block .form-control {
+    font-size: 16px;
+    font-family: "Ubuntu", sans-serif;
+    color: #5d5d5d;
+}
+.content-nav-candidates .content-nav-box input[type="file"] {
+    display: none;
+}
+.content-wrap .content .content-inner .voters-search {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.content-wrap .content .content-inner .voters-search form {
+    display: flex;
+    align-items: center;
+}
+
+.content-wrap .content .content-inner .voters-search form .input-wrap,
+.content-wrap .content .content-inner .voters-search .input-wrap {
+    border: 1px solid #DEE2E6;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+.content-wrap .content .content-inner .voters-search form .input-wrap input,
+.content-wrap .content .content-inner .voters-search .input-wrap select {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    color: #5d5d5d;
+    font-size: 16px; 
+    font-family: "Ubuntu", sans-serif;
+    z-index: 1;
+    background: transparent;
+}
+
+
+.content-inner .content-row  .form-inner .form-item .info .dragBox {
+    width: 350px;
+    height: 200px;
+    position: relative;
+    text-align: center;
+    font-weight: bold;
+    line-height: 95px;
+    color: #999;
+    border: 2px dashed #ccc;
+    display: inline-block;
+    transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.content-inner .content-row  .form-inner .form-item .info .dragBox input[type="file"] {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    top: 0;
+    left: 0;
+}
+.content-inner .content-row  .form-inner .form-item #preview {
+    margin-top: 20px;
+    width: 200px;
+    height: 200px;
+}
+.content-inner .content-row  .form-inner .form-item #preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.content-inner .content-row  .form-inner .form-item .candidate-profile-image {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Candidate style end */
+
 /* Content bar styles end */

@@ -42,7 +42,7 @@ class electionTable extends Table{
     }
     public function findAllElection()
     {
-        $query= $this->pdo->prepare("SELECT * FROM election  ORDER BY idVote DESC LIMIT 6");
+        $query= $this->pdo->prepare("SELECT * FROM election  ORDER BY idVote DESC");
         $query->execute();
         $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
         $results = $query->fetchAll();

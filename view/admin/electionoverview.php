@@ -25,7 +25,7 @@ $elections = $electionTable->findAllElection();
                     <div class="nav-title">Votre compte</div>
                     <div class="nav-items">
                         <div class="nav-item active">
-                            <a href="election-overview.html">
+                        <a href="<?= $router->url("adminhome")?>">
                                 <span class="uil uil-dashboard"></span>
                                 Dashboard
                             </a>

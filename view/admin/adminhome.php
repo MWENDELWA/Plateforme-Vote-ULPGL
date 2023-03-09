@@ -1,19 +1,18 @@
 <?php
+use App\Auth;
+use App\connexion;
+use App\Table\electionTable;
+use App\Table\personneTable;
 $title = 'AdminHome - ivote';
 $styles = ['../assets/css/admin.css','../assets/css/styles.css'];
 $hrefFavcon = '../assets/img/favicon.jpg';
 $scoutIcon = "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
-use App\Auth;
-use App\connexion;
-use App\Table\personneTable;
-use App\Table\userTable;
-
-    $title = "AdminHome - ivote";
-    Auth::checkAuth();
-     $table = new personneTable(connexion::getPdo());
-     $admin = $table->findPerson((int)$_SESSION['auth']);
-     
-    ?>
+Auth::checkAuth();
+$table = new personneTable(connexion::getPdo());
+$admin = $table->findPerson((int)$_SESSION['auth']);
+$electionTable = new electionTable(connexion::getPdo());
+$elections = $electionTable->findAllElection();
+?>
     <div class="content-wrap">
         <div class="sidebar">
             <div class="logo">
@@ -26,8 +25,8 @@ use App\Table\userTable;
                     <div class="nav-title">Votre compte</div>
                     <div class="nav-items">
                         <div class="nav-item active">
-                            <a href="adminhome.html">
-                                <span class="uil uil-dashboard"></span>
+                            <a href="<?= $router->url("adminhome")?>">
+                                <span class=""></span>
                                 Dashboard
                             </a>
                         </div>
@@ -90,6 +89,35 @@ use App\Table\userTable;
                         </li>
                     </ul>
                     <!-- Contents of the page -->
+                    <div class="tabs-body">
+                        <?php foreach($elections as $election):?>
+                        <div class="content-row">
+                            <a href="<?= $router->url('viewelection',['id'=>$election->getIdVote()])?>" class="content-col smallest">
+                                <div class="election-block">
+                                    <div class="label-wrap">
+                                        <!-- When election launch chamge en construction to En direct -->
+                                        <div class="label live">En construction</div>
+                                    </div>
+                                    <div class="name"><?= $election->getDesignation()?></div>
+                                    <div class="description"><?= $election->getDescription()?></div>
+                                    <div class="progress-wrap">
+                                        <div class="status">
+                                            <span>100%</span>
+                                            terminé
+                                        </div>
+                                        <div class="progress-block">
+                                            <div class="progress-inner"></div>
+                                        </div>
+                                    </div>
+                                    <div class="date">
+                                        <div class="start"><?= $election->getDateDebut()?></div>
+                                        <div class="end"> <?= $election->getDateFin()?></div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <?php endforeach ?>
+                    </div>
                 </div>
             </div>
         </div>

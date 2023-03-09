@@ -53,6 +53,7 @@ CREATE TABLE PointDeVote(
     adresseIp  VARCHAR(1000) NOT NULL,
     nom VARCHAR(1500) NOT NULL,
     adressePysique VARCHAR(2000) NOT NULL,
+    status VARCHAR(15) NOT NULL,
     UNIQUE (adresseIp),
     PRIMARY KEY idPointVote
 )
@@ -80,7 +81,7 @@ CREATE TABLE PointDeVoteElection(
     UNIQUE (id),
     PRIMARY KEY (idVote,idPointVote)
     CONSTRAINT st_const_Vote
-        FOREIGN KEY idVote
+        FOREIGN KEY (idVote)
         REFERENCES Election (idVote)
         ON DELETE CASCADE
         ON UPDATE RESTRICT,

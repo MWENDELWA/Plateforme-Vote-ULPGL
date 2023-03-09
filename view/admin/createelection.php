@@ -41,7 +41,7 @@ use App\Table\personneTable;
                     <div class="nav-title">Votre compte</div>
                     <div class="nav-items">
                         <div class="nav-item active">
-                            <a href="#">
+                        <a href="<?= $router->url("adminhome")?>">
                                 <span class="uil uil-dashboard"></span>
                                 Dashboard
                             </a>

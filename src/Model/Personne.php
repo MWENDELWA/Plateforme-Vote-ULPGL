@@ -29,6 +29,7 @@ class Personne {
      * @var string
      */
     private $icone;
+    private $sexe;
     public function getNom()
     {
         return $this->nom;
@@ -96,12 +97,29 @@ class Personne {
     }
     public function getIcone()
     {
+        if($this->icone == null){
+            if($this->getSexe() == "M"){
+                return "../assets/img/electereur-home.png";
+            }else{
+                return "../assets/img/electeur-femme.png";
+            }
+        }
         return $this->icone;
     }
 
     public function setIcone(? string $icone)
     {
         $this->icone = $icone;
+
+        return $this;
+    }
+    public function getSexe()
+    {
+        return $this->sexe;
+    }
+    public function setSexe($sexe)
+    {
+        $this->sexe = $sexe;
 
         return $this;
     }

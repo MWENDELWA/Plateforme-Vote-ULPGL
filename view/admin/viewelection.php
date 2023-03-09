@@ -32,7 +32,7 @@ $numberEtudiant = $etudiantTable->numberEtudiant();
                     <div class="nav-title">Menu</div>
                     <div class="nav-items">
                         <div class="nav-item active">
-                            <a href="election-overview1.html">
+                            <a href="<?= $router->url('viewelection',['id'=>$id])?>">
                                 <span class="uil uil-postcard"></span>
                                 Aperçu
                             </a>
@@ -44,25 +44,25 @@ $numberEtudiant = $etudiantTable->numberEtudiant();
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?=$router->url('allposte',['id'=>$id])?>">
                                 <span class="uil uil-signal-alt-3"></span>
                                 Poste
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("createcandidat",['id'=>$id])?>">
                                 <span class="uil uil-user-plus"></span>
                                 Candidat(e)s
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                        <a href="<?= $router->url('allvoters',['id'=>$id])?>">
                                 <span class="uil uil-users-alt"></span>
                                 Électeurs
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('urneoverview',['id'=>$id])?>">
                                 <span class="uil uil-box"></span>
                                 Urnes
                             </a>
@@ -85,7 +85,7 @@ $numberEtudiant = $etudiantTable->numberEtudiant();
                     <div class="nav-title">Votre compte</div>
                     <div class="nav-items">
                         <div class="nav-item">
-                            <a href="adminhome.html">
+                        <a href="<?= $router->url("adminhome")?>">
                                 <span class="uil uil-dashboard"></span>
                                 Dashboard
                             </a>

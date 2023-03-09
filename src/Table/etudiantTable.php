@@ -27,6 +27,8 @@ class etudiantTable extends Table{
         $result->setTelephone($result->telephone);
         $result->setEmail($result->email);
         $result->setIcone($result->icone);
+        $result->setSexe($result->sexe);
+        
         return $result;
     }
     public function findCommentEtudiant(int $matricule):?string
@@ -58,5 +60,20 @@ class etudiantTable extends Table{
         $query->setFetchMode(PDO::FETCH_ASSOC);
         $result =  $query->fetch();
         return $result;
+    }
+    public function findEtudiantWithLimit($limit,$offset)
+    {
+       
+        $query = $this->pdo->prepare("SELECT * FROM etudiants INNER JOIN personnes WHERE etudiants.idPers = personnes.idPers ORDER BY personnes.nom ASC LIMIT $limit OFFSET $offset");
+        $query->execute();
+        $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
+        $results = $query->fetchAll();
+        $etudiants =[];
+        $etudiantTable = new etudiantTable(connexion::getPdo());
+        for($i=0; $i < (int)count($results); $i++){
+              $etudiants[$i] = $etudiantTable->findEtudiantByMatricule($results[$i]->getMatricule());
+        }
+        return $etudiants;
+      
     }
 }
