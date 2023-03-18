@@ -76,4 +76,24 @@ class etudiantTable extends Table{
         return $etudiants;
       
     }
+    public function testMatricule($matricule)
+    {
+       $query= $this->pdo->prepare("SELECT COUNT(matricule) as test FROM $this->table WHERE matricule=:id");
+       $query->execute(['id'=>$matricule]);
+       $query->setFetchMode(PDO::FETCH_ASSOC);
+       $result=$query->fetch();
+       
+       return (int)$result['test'];        
+    }
+    public function createEtudiant($table,$nom,$postName,$prenom,$sexe,$faculte,$promotion,$matricule)
+    { 
+        
+          $id = $table->createPerson($nom,$postName,$prenom,$sexe);
+        $query =$this->pdo->prepare("INSERT INTo $this->table SET idPers=:id,matricule=:matricule,faculte=:faculte,promotion=:promotion");
+        $query->bindParam(":id",$id);
+        $query->bindParam(":matricule",$matricule);
+        $query->bindParam(":faculte",$faculte);
+        $query->bindParam(":promotion",$promotion);
+        $query->execute();
+    }
 }

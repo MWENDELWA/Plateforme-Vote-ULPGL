@@ -19,7 +19,6 @@ $election = $electionTable->findElectionById($id);
 if(!empty($_POST)){
     try{
         $electionTable = new electionTable(connexion::getPdo());
-        $election = $electionTable->findElectionById($id);
         $nom = $_POST['nom'];
         $adressePysique = $_POST['adressephysique'];
         $status = $_POST['status'];
@@ -27,46 +26,58 @@ if(!empty($_POST)){
         $tablePointVote = new tablePointVote(connexion::getPdo());
         $adresseIp =  $_SERVER['REMOTE_ADDR'];
         $statusPointDeVote =  $tablePointVote->getStatusPointVote($adresseIp); //essai de savoir si la machine a un jour ete configurer si non on lance une exeception qui sera capturer pour un enregistrement dans la base de donne de la machine
-        $urneTable->updateUrne($nom,$adresseIp,$adressePysique,(int)$status);
         $urne = $urneTable->findUrneByIp($adresseIp);
         $match = $urneTable->testAssociation($election->getIdVote(),$urne->getIdPointVote());
-        $lastElection = $urneTable->getLastElection($urne->getIdPointVote());
+        $lastElection = $urneTable->getLastElection($urne->getIdPointVote(),$election->getIdVote());
         if($match['found']=='0'){
             if(is_bool($lastElection)){
+                $urneTable->updateUrne($nom,$adresseIp,$adressePysique,(int)$status);
                 $urneTable->associeElectionUrne($election->getIdVote(),$urne->getIdPointVote());
                 http_response_code(200);
                 header('Location:'.$router->url('urneoverview',['id'=>$id]));
                 exit();
             }
             else if(($lastElection->getEtat() != "En cours")){
+                $urneTable->updateUrne($nom,$adresseIp,$adressePysique,(int)$status);
                 $urneTable->associeElectionUrne($election->getIdVote(),$urne->getIdPointVote());
                 http_response_code(200);
                 header('Location:'.$router->url('urneoverview',['id'=>$id]));
                 exit();
             }else{
-                $error = $lastElection->getDesignation();
+                
+                $error = $election->getDesignation();
                 header('Location: '.$router->url('urneoverview',['id'=>$id])."?error=".$error);
                 exit();
             }
         }else{
-                $error = $lastElection->getDesignation();
-                header('Location: '.$router->url('urneoverview',['id'=>$id])."?error=".$error);
-                exit();
+                if($lastElection->getEtat() != "En cours"){
+                    $urneTable->updateUrne($nom,$adresseIp,$adressePysique,(int)$status);
+                    $succes = "attribution avec succes";
+                    header('Location: '.$router->url('urneoverview',['id'=>$id])."?success=".$succes);
+                    exit();
+                }else{
+                    $error = $election->getDesignation();
+                    header('Location: '.$router->url('urneoverview',['id'=>$id])."?error=".$error);
+                    exit();
+                }
+
             }
     }catch(machineDontAllow $e){
-        $nom = $_POST['nom'];
-        $adressePysique = $_POST['adressephysique'];
-        $status = $_POST['status'];
-        $adresseIp =  $_SERVER['REMOTE_ADDR'];
-        $urneTable = new tableUrne(connexion::getPdo());
-        $tablePointVote = new tablePointVote(connexion::getPdo());
-        $election = $electionTable->findElectionById($id);
-        $urneTable->createUrne($nom,$adresseIp,$adressePysique,(int)$status);
-        $urne = $urneTable->findUrneByIp($adresseIp);
-        $urneTable->associeElectionUrne($election->getIdVote(),$urne->getIdPointVote());
-        http_response_code(200);
-        header('Location: '.$router->url('urneoverview',['id'=>$id]));
-        exit();
+            $nom = $_POST['nom'];
+            $adressePysique = $_POST['adressephysique'];
+            $status = $_POST['status'];
+            $adresseIp =  $_SERVER['REMOTE_ADDR'];
+            $urneTable = new tableUrne(connexion::getPdo());
+            $tablePointVote = new tablePointVote(connexion::getPdo());
+            $election = $electionTable->findElectionById($id);
+            $urneTable->createUrne($nom,$adresseIp,$adressePysique,(int)$status);
+            $urne = $urneTable->findUrneByIp($adresseIp);
+            $urneTable->associeElectionUrne($election->getIdVote(),$urne->getIdPointVote());
+            http_response_code(200);
+            header('Location: '.$router->url('urneoverview',['id'=>$id]));
+            exit();
+
+
     }
 }
 
@@ -120,7 +131,7 @@ if(!empty($_POST)){
                         </div>
                         <div class="nav-item">
                             <a href="#">
-                                <span class="uil uil-rocket"></span>
+                            <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 Lancer
                             </a>
                         </div>

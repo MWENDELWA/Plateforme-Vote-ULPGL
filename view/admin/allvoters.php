@@ -79,7 +79,7 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                        <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 <span class="uil uil-rocket"></span>
                                 Lancer
                             </a>
@@ -210,7 +210,7 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
                                     </td>
                                     <td><?=$electeur->getNom()?> <?=$electeur->getPostNom()?> <?=$electeur->getPrenom()?> </td>
                                     <td><?= $electeur->getFaculte()?> </td>
-                                    <td><?=$electeur->getFiliaire()?></td>
+                                    <td><?=$electeur->getPromotion()?></td>
                                     <td><?= $electeur->getMatricule()?></td>
                                     <td class="position-action-btns action-btns">
                                         <div class="dropdown-btns">

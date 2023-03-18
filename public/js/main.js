@@ -12,3 +12,16 @@ function dragNdrop(event) {
     preview.innerHTML = "";
     preview.appendChild(previewImg);
 }
+
+
+// Hide infos for varification 
+function check() {
+    let checkBox = document.getElementById("terms-checkbox");
+    let btn = document.getElementById("hide");
+
+    if (checkBox.checked == true){
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+}

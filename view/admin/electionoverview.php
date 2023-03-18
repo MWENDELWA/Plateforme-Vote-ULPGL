@@ -96,7 +96,7 @@ $elections = $electionTable->findAllElection();
                                 <div class="election-block">
                                     <div class="label-wrap">
                                         <!-- When election launch chamge en construction to En direct -->
-                                        <div class="label live">En construction</div>
+                                        <div class="label live"><?= $election->getEtat()?></div>
                                     </div>
                                     <div class="name"><?= $election->getDesignation()?></div>
                                     <div class="description"><?= $election->getDescription()?></div>

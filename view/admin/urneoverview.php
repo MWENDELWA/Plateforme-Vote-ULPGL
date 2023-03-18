@@ -14,6 +14,9 @@ $table = new personneTable(connexion::getPdo());
 $admin = $table->findPerson((int)$_SESSION['auth']);
 $urneTable = new tableUrne(connexion::getPdo());
 $urnes = $urneTable->findAllUrnesForElection($id); 
+if(!empty($_GET['error'])){
+    $error = $_GET['error'];
+}
 ?>
     <div class="content-wrap">
         <div class="sidebar">
@@ -63,7 +66,7 @@ $urnes = $urneTable->findAllUrnesForElection($id);
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                        <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 <span class="uil uil-rocket"></span>
                                 Lancer
                             </a>
@@ -104,7 +107,7 @@ $urnes = $urneTable->findAllUrnesForElection($id);
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                        <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>
@@ -114,6 +117,7 @@ $urnes = $urneTable->findAllUrnesForElection($id);
             </div>
         </div>
         <div class="content">
+
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->
@@ -143,11 +147,16 @@ $urnes = $urneTable->findAllUrnesForElection($id);
                             <a href="#">Les urnes associent à cette élection</a>
                         </li>
                     </ul>
+                    <?php if(isset($error)):?>
+                <div class="alert-danger" style="color:red">
+                      <?= "cette machine ne peut etre associe ". $error." car deja associe a une autre election" ?>
+                </div>
+                <?php endif?>
                     <!-- Contents of the page -->
                     <div class="tabs-body">
                         <?php foreach($urnes as $urne) :?>
                         <div class="content-row">
-                            <a href="election-overview1.html" class="content-col smallest">
+                            <a href="#" class="content-col smallest">
                                 <div class="election-block">
                                     <div class="label-wrap">
                                         <!-- Type of the urne -->

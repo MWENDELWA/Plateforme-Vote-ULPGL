@@ -1,6 +1,3 @@
 <?php
-use App\Auth;
-Auth::startSession();
-Auth::checkVoteAuth();
-$matricule = $_SESSION['authVote'];
-dd($_POST);
+
+echo (date('d/m/Y  h:i:sa'));

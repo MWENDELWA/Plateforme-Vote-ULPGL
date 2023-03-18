@@ -15,8 +15,29 @@ $electionTable = new electionTable(connexion::getPdo());
 $etudiantTable = new etudiantTable(connexion::getPdo());
 $id = (int)$params['id'];
 $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
+$facultes = ["TECHNOLOGIE","MEDECINE","THEOLOGIE","SANTE","ECONOMIE","DROIT"];
+if(!empty($_POST)){
+    $nom = $_POST['name'];
+    $postName = $_POST['postname'];
+    $prenom = $_POST['prenom'];
+    $sexe = $_POST['sexe'];
+    $sexe = $sexe == "1"? "M" : "F";
+    $faculte = $facultes[(int)$_POST['faculte']];
+    $promotion = $_POST['promotion'];
+    $matricule = $_POST['matricule'];
+    $test = $etudiantTable->testMatricule($matricule);
+    if($test == 0){
+        $etudiantTable->createEtudiant($table,$nom,$postName,$prenom,$sexe,$faculte,$promotion,$matricule);
+        http_response_code(200);
+        header("Location: ".$router->url("allvoters",['id'=>$id])."?message=enregister avec succes");
+        exit();
+    }else{
+        $error = "le matricule que vous avez specifier est dans la base de donnees";
+    }
+}
 ?>
     <div class="content-wrap">
+
     <div class="sidebar">
             <div class="logo">
                 <a href="adminhome.html">
@@ -64,7 +85,7 @@ $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                        <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 <span class="uil uil-rocket"></span>
                                 Lancer
                             </a>
@@ -118,13 +139,13 @@ $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->
-                <div class="page-role"><?=$election->getDesignation()?></div>
+                <div class="page-role">Porte Parole (PP)</div>
                 <div class="page-role"></div>
                 <div class="right">
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                        <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
+                            JOMO Kinyata
                         </div>
                     </div>
                 </div>
@@ -143,31 +164,73 @@ $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
                         <div class="content-col large">
                             <div class="form-wrap">
                                 <div class="form-inner">
-                                    <form id="form-setting" action="#" method="post">
+                                <?php if(isset($error)):?>
+                                <div class="alert-danger" style="color:red">
+                                    <?= $error ?>
+                                </div>
+                                <?php endif?>
+                                    <form id="form-setting" action="<?= $router->url("createvoter",['id'=>$id])?>" method="post">
                                         <div>
                                             <div class="form-item">
-                                                <div class="title">Nom de l'électeur</div>
+                                                <div class="title">Image de profil de l'électeur</div>
+                                                <div class="candidate-profile-image">
+                                                    <div class="info">
+                                                        <span class="dragBox" >
+                                                            
+                                                          <input type="file" id="image-file" onChange="dragNdrop(event)"  ondragover="drag()" ondrop="drop()" id="uploadFile" />
+                                                          <label for="image-file">Cliquer ou glisser et déposer l'image ici</label>
+                                                        </span>
+                                                    </div>
+                                                    <div id="preview"></div>
+                                                </div>
+                                            </div>
+                                            <div class="form-item">
+                                            <div class="title">Nom de l'électeur</div>
                                                 <div class="info">
-                                                    <input type="text" placeholder="Entre le nom de l'électeur" name="voter name" value="" required>
+                                                    <input type="text" placeholder="Entre le nom de l'électeur" name="name" value="" required>
+                                                </div>
+                                            </div>
+                                            <div class="form-item">
+                                            <div class="title">Postnom de l'électeur</div>
+                                                <div class="info">
+                                                    <input type="text" placeholder="Entre le nom de l'électeur" name="postname" value="" >
+                                                </div>
+                                            </div>
+                                            <div class="form-item">
+                                            <div class="title">Prenom de l'électeur</div>
+                                                <div class="info">
+                                                    <input type="text" placeholder="Entre le nom de l'électeur" name="prenom" value="" >
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="form-item">
+                                                <div class="title">Sexe de l'électeur</div>
+                                                <div class="info">
+                                                    <select id="dropdown" name="sexe" class="form-control" required>
+                                                        <option disabled="" selected="" value="">Selectionner le sexe de l'électeur</option>
+                                                        <option value="1">Homme</option>
+                                                        <option value="2">Femme</option>
+                                                    </select>
                                                 </div>
                                             </div>
                                             <div class="form-item">
                                                 <div class="title">Faculté de l'électeur</div>
                                                 <div class="info">
-                                                    <select id="dropdown" name="dropdown" class="form-control" required>
+                                                    <select id="dropdown" name="faculte" class="form-control" required>
                                                         <option disabled="" selected="" value="">Selectionner la faculté de l'électeur</option>
-                                                        <option value="1">FSTA</option>
-                                                        <option value="2">FMED</option>
-                                                        <option value="2">FD</option>
-                                                        <option value="2">FSE</option>
-                                                        <option value="2">FST</option>
+                                                        <option value="0">TECHNOLOGIE</option>
+                                                        <option value="1">MEDECINE</option>
+                                                        <option value="2">THEOLOGIE</option>
+                                                        <option value="3">SANTE</option>
+                                                        <option value="4">ECONOMIE</option>
+                                                        <option value="5">DROIT</option>
                                                     </select>
                                                 </div>
                                             </div>
                                             <div class="form-item">
                                                 <div class="title">Promotion</div>
                                                 <div class="info">
-                                                    <input type="text" placeholder="Entre la promotion de l'électeur" name="Promotion name" value="" required>
+                                                    <input type="text" placeholder="Entre la promotion de l'électeur" name="promotion" value="" required>
                                                 </div>
                                             </div>
                                             <div class="form-item">
@@ -193,3 +256,5 @@ $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
         </div>
     </div>
     <script src="../../assets/js/main.js"></script>
+</body>
+</html>

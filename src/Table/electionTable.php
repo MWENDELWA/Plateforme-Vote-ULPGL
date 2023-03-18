@@ -38,7 +38,17 @@ class electionTable extends Table{
     }
     public function createElection($nom,$description,$dateDebut,$dateFin)
     {
-         $this->pdo->exec("INSERT INTO election SET designation ='{$nom}',dateDebut='{$dateDebut->format('Y-m-d H:i:s')}',dateFin='{$dateFin->format('Y-m-d H:i:s')}',etat='En construction',description='{$description}'");    
+        $dateDebut = $dateDebut->format('Y-m-d H:i:s');
+        $dateFin = $dateFin->format('Y-m-d H:i:s');
+        $etat = "En construction";
+         $query = $this->pdo->prepare("INSERT INTO $this->table SET designation=:nom, dateDebut=:dateDebut, dateFin=:dateFin,etat=:etat,description=:description");
+         $query->bindParam(":nom",$nom);
+         $query->bindParam(":dateDebut",$dateDebut);
+         $query->bindParam(":dateFin",$dateFin);
+         $query->bindParam(":etat",$etat);
+         $query->bindParam(":description",$description);
+         $query->execute();
+        //  $this->pdo->exec("INSERT INTO election SET designation ='{$nom}',dateDebut='{$dateDebut->format('Y-m-d H:i:s')}',dateFin='{$dateFin->format('Y-m-d H:i:s')}',etat='En construction',description='{$description}'");    
     }
     public function findAllElection()
     {
@@ -58,5 +68,12 @@ class electionTable extends Table{
             throw new forbiddenElection();
         }
         return $result;
+    }
+    public function setEtat($id , $etat)
+    {
+        $query = $this->pdo->prepare("UPDATE $this->table SET etat=:etat WHERE idVote=:id");
+        $query->bindParam(":etat",$etat);
+        $query->bindParam(":id",$id);
+        $query->execute();
     }
 }

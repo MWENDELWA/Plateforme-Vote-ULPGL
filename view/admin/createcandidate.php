@@ -120,7 +120,7 @@ if(!empty($_POST)){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                        <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 <span class="uil uil-rocket"></span>
                                 Lancer
                             </a>
@@ -255,5 +255,3 @@ if(!empty($_POST)){
             </div>
         </div>
     </div>
-</body>
-</html>

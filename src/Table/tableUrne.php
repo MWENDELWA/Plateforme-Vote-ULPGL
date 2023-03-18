@@ -45,13 +45,14 @@ class tableUrne extends Table {
     {
         $this->pdo->exec("INSERT INTO pointdevoteelection SET idVote='{$idElection}' , idPointVote='{$idUrne}'");
     }
-    public function getLastElection(int $idUrne)
+    public function getLastElection(int $idUrne,$id)
     {
-        $query=$this->pdo->prepare("SELECT * FROM election INNER JOIN pointdevoteelection WHERE idPointVote=:id ORDER BY election.idVote DESC");
-        $query->execute(['id'=>$idUrne]);
+        $query=$this->pdo->prepare("SELECT * FROM election INNER JOIN pointdevoteelection WHERE idPointVote=:id AND election.idVote!=:idElection ORDER BY election.idVote DESC");
+        $query->execute(['id'=>$idUrne,'idElection'=>$id]);
         $query->setFetchMode(PDO::FETCH_CLASS,Election::class);
         $result = $query->fetch();
         return $result;
+
     }
     public function findAllUrnesForElection($id)
     {

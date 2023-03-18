@@ -1,6 +1,7 @@
 <?php
 namespace App\Table;
 
+use App\connexion;
 use App\Model\Personne;
 
 final class personneTable extends Table{
@@ -27,5 +28,16 @@ final class personneTable extends Table{
             throw new \Exception();
         }
         return $result;
+     }
+     public  function createPerson($nom,$postName,$prenom,$sexe)
+     {
+         
+         $query =$this->pdo->prepare("INSERT INTO personnes SET nom=:nom , postNom=:postnom, prenom=:prenom, sexe=:sexe");
+         $query->bindParam(":nom",$nom);
+         $query->bindParam(":postnom",$postName);
+         $query->bindParam(":prenom",$prenom);
+         $query->bindParam(":sexe",$sexe);
+         $query->execute();
+         return $this->pdo->lastInsertId();
      }
     }

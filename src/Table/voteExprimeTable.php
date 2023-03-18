@@ -19,6 +19,13 @@ class voteExprimeTable extends Table{
     }
     public function updateVote($matricule,$electionId,$reponse)
     {
+        // $date = date('d/m/Y  h:i:sa');
+        // $query=$this->pdo->prepare("UPDATE voteexprime SET reponse=:reponse, dateVote=:date, WHERE idVote=:id AND matricule-:matricule");
+        // $query->bindParam(":reponse",$reponse);
+        // $query->bindParam(":dateVote",$date);
+        // $query->bindParam(":id",$electionId);
+        // $query->bindParam(":matricule",$matricule);
+        // $query->execute();
         $this->pdo->exec("UPDATE voteexprime SET reponse = '{$reponse}' WHERE idVote = '{$electionId}' AND matricule = '{$matricule}'");
     }
 }
