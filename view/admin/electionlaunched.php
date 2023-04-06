@@ -16,7 +16,7 @@ $election = $electionTable->findElectionById($id);
 $date = new DateTimeImmutable((string)$election->getDateDebut());
 $dateFin = new DateTimeImmutable((string)$election->getDateFin());
 if(!empty($_POST) && $_POST['lance'] == "0"){
-    $electionTable->setEtat($id,"En construction");
+    $electionTable->setEtat($id,"Stopper");
     http_response_code(200);
     header("Location: ".$router->url("viewelection",['id'=>$id]));
     exit();
@@ -76,7 +76,7 @@ if(!empty($_POST) && $_POST['lance'] == "0"){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>

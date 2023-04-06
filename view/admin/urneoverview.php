@@ -72,7 +72,7 @@ if(!empty($_GET['error'])){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>

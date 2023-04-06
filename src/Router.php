@@ -38,6 +38,7 @@ class Router {
     public function run():self
     {
         $match = $this->router->match();
+        
         $view = $match !== false ? $match['target'] : 'e404';
         $params = $view !=='e404'?$match['params']:'';
         $router = $this;

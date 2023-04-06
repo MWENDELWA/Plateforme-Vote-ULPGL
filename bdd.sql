@@ -57,22 +57,22 @@ CREATE TABLE PointDeVote(
     UNIQUE (adresseIp),
     PRIMARY KEY idPointVote
 )
-CREATE TABLE StatusPersonne(
-    idPers INT UNSIGNED NOT NULL,
-    idStatus INT UNSIGNED NOT NULL,
+CREATE TABLE statuspersonne(
+        idPers INT UNSIGNED NOT NULL,
+    idVote INT UNSIGNED NOT NULL,
     niveau INT UNSIGNED NOT NULL,
     commentaire VARCHAR(2000),
-    PRIMARY KEY (idPers,idStatus),
+    PRIMARY KEY (idPers,idVote),
     CONSTRAINT st_const_id
-        FOREIGN KEY idPers
-        REFERENCES Personnes (idPers)
+        FOREIGN KEY (idPers)
+        REFERENCES  Personnes (idPers)
         ON DELETE CASCADE
         ON UPDATE RESTRICT,
     CONSTRAINT st_const_idS
-        FOREIGN KEY idStatus
-        REFERENCES Status (idStatus)
+        FOREIGN KEY (idVote)
+        REFERENCES Status (idVote)
         ON DELETE CASCADE
-        ON UPDATE RESTRICT,
+        ON UPDATE RESTRICT
 )
 CREATE TABLE PointDeVoteElection(
     id INT UNSIGNED NOT NULL AUTOINCREMENT, 

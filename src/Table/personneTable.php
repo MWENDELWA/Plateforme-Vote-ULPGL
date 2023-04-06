@@ -40,4 +40,5 @@ final class personneTable extends Table{
          $query->execute();
          return $this->pdo->lastInsertId();
      }
+
     }

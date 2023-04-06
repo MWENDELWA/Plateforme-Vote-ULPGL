@@ -12,9 +12,10 @@ use App\Table\personneTable;
 Auth::checkAuth();
 $table = new personneTable(connexion::getPdo());
 $admin = $table->findPerson((int)$_SESSION['auth']);
-$electionTable = new electionTable(connexion::getPdo());
-$etudiantTable = new etudiantTable(connexion::getPdo());
 $id = (int)$params['id'];
+$electionTable = new electionTable(connexion::getPdo());
+$election = $electionTable->findElectionById($id);
+$etudiantTable = new etudiantTable(connexion::getPdo());
 $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
 $elementPerPage = 30;
 $currentPage =isset($_GET['page']) ? (int)($_GET['page']) : 1 ;
@@ -85,7 +86,7 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>
@@ -133,12 +134,12 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->
-                <div class="page-role">Porte Parole (PP)</div>
+                <div class="page-role"><?=$election->getDesignation()?></div>
                 <div class="right">
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                            JOMO Kinyata
+                        <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
                         </div>
                     </div>
                 </div>
@@ -155,11 +156,14 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
                         </a>
                     </div>
                     <div class="nav-btns">
+                    <form action="<?= $router->url("uploadElecteur",['id'=>$id])?>" method="post" enctype="multipart/form-data">
                         <label for="file" class="nav-btn button-1 ">
                             <span class="uil uil-import"></span>
                             Importer  électeurs 
-                            <input type="file" id="file">
+                            <input type="file" name="electeur" id="file">
+                            <input type="submit" value="Importer" name="submit">
                         </label>
+                    </form>
                     </div>
                     <div class="nav-btns">
                         <a href="<?= $router->url("createvoter",['id'=>$id])?>" class="nav-btn button-1">

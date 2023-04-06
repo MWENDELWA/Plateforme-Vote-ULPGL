@@ -26,10 +26,18 @@ if(!empty($_POST)){
         $tablePointVote = new tablePointVote(connexion::getPdo());
         $adresseIp =  $_SERVER['REMOTE_ADDR'];
         $statusPointDeVote =  $tablePointVote->getStatusPointVote($adresseIp); //essai de savoir si la machine a un jour ete configurer si non on lance une exeception qui sera capturer pour un enregistrement dans la base de donne de la machine
+        
         $urne = $urneTable->findUrneByIp($adresseIp);
         $match = $urneTable->testAssociation($election->getIdVote(),$urne->getIdPointVote());
         $lastElection = $urneTable->getLastElection($urne->getIdPointVote(),$election->getIdVote());
-        if($match['found']=='0'){
+        if($match['found'] != '0' && is_bool($lastElection)){
+            $urneTable->updateUrne($nom,$adresseIp,$adressePysique,(int)$status);
+            // $urneTable->associeElectionUrne($election->getIdVote(),$urne->getIdPointVote());
+            http_response_code(200);
+            header('Location:'.$router->url('urneoverview',['id'=>$id]));
+            exit();
+        }
+        else if($match['found']=='0'){
             if(is_bool($lastElection)){
                 $urneTable->updateUrne($nom,$adresseIp,$adressePysique,(int)$status);
                 $urneTable->associeElectionUrne($election->getIdVote(),$urne->getIdPointVote());
@@ -136,7 +144,7 @@ if(!empty($_POST)){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>

@@ -33,10 +33,12 @@ class etudiantTable extends Table{
     }
     public function findCommentEtudiant(int $matricule):?string
     {
+        
         $query = $this->pdo->prepare("SELECT statuspersonne.commentaire FROM statuspersonne INNER JOIN etudiants ON statuspersonne.idPers = etudiants.idPers WHERE etudiants.matricule =:matricule");
         $query->execute(['matricule'=>$matricule]);
         $query->setFetchMode(PDO::FETCH_OBJ);
         $result = $query->fetch();
+        // dd($result);
         return $result->commentaire;
     }
     public function findSuppleants(Election $election,int $matricule): ?array
@@ -96,4 +98,12 @@ class etudiantTable extends Table{
         $query->bindParam(":promotion",$promotion);
         $query->execute();
     }
+    public function updateIcone($target,$id)
+    {
+        $query = $this->pdo->prepare("UPDATE personnes SET icone=:targe WHERE idPers=:id");
+        $query->bindParam(":targe",$target);
+        $query->bindParam(":id",$id);
+        $query->execute();
+    }
+
 }

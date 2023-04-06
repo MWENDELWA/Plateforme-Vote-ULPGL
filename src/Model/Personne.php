@@ -113,6 +113,7 @@ class Personne {
 
         return $this;
     }
+
     public function getSexe()
     {
         return $this->sexe;

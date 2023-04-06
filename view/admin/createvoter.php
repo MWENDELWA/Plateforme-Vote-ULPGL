@@ -14,6 +14,7 @@ $admin = $table->findPerson((int)$_SESSION['auth']);
 $electionTable = new electionTable(connexion::getPdo());
 $etudiantTable = new etudiantTable(connexion::getPdo());
 $id = (int)$params['id'];
+$election = $electionTable->findElectionById($id);
 $total = (int) $etudiantTable->numberEtudiant()['electeurs'];
 $facultes = ["TECHNOLOGIE","MEDECINE","THEOLOGIE","SANTE","ECONOMIE","DROIT"];
 if(!empty($_POST)){
@@ -91,7 +92,7 @@ if(!empty($_POST)){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>
@@ -139,13 +140,13 @@ if(!empty($_POST)){
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->
-                <div class="page-role">Porte Parole (PP)</div>
+                <div class="page-role"><?=$election->getDesignation()?></div>
                 <div class="page-role"></div>
                 <div class="right">
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">
                         <div class="profile-name">
-                            JOMO Kinyata
+                        <?= $admin->getNom()." ".$admin->getPostNom()." ".$admin->getPrenom() ?>
                         </div>
                     </div>
                 </div>
@@ -153,7 +154,7 @@ if(!empty($_POST)){
             <div class="content-nav">
                 <div class="nav-title">Nouveaux Électeurs</div>
                 <div class="nav-btns">
-                    <a href="all-voters.html" class="nav-btn button-1">
+                    <a href="<?= $router->url("allvoters",['id'=>$id])?>" class="nav-btn button-1">
                         Retour
                     </a>
                 </div>

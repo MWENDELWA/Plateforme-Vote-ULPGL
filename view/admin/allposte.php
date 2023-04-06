@@ -3,6 +3,7 @@ use App\Auth;
 use App\Table\personneTable;
 use App\connexion;
 use App\Table\posteTable;
+use App\Table\electionTable;
 
 $title = 'Poste -ivote';
 $styles = ['../assets/css/admin.css','../assets/css/styles.css'];
@@ -12,6 +13,8 @@ Auth::checkAuth();
 $table = new personneTable(connexion::getPdo());
 $admin = $table->findPerson((int)$_SESSION['auth']);
 $id = (int)$params['id'];
+$electionTable = new electionTable(connexion::getPdo());
+$election = $electionTable->findElectionById($id);
 $posteTable = new posteTable(connexion::getPdo());
 $postes = $posteTable->getAllPost($id);
 ?>
@@ -69,7 +72,7 @@ $postes = $posteTable->getAllPost($id);
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>
@@ -104,7 +107,7 @@ $postes = $posteTable->getAllPost($id);
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>
@@ -117,7 +120,7 @@ $postes = $posteTable->getAllPost($id);
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->
-                <div class="page-role">Porte Parole (PP)</div>
+                <div class="page-role"><?=$election->getDesignation()?></div>
                 <div class="right">
                     <span class="uil uil-user-circle"></span>
                     <div class="header-profile">

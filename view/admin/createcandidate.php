@@ -21,12 +21,14 @@ $id = (int)$params['id'];
 $election = $electionTable->findElectionById($id);
 $posteTable = new posteTable(connexion::getPdo());
 $postes = $posteTable->getAllPost($id);
+
 if(!empty($_POST)){
-    
+
     try{
         $etudiantTable = new etudiantTable(connexion::getPdo());
         $matricule = $_POST['candidatMatricule'];
         $etudiantCandidat = $etudiantTable->findEtudiantByMatricule($matricule);
+        // dd($etudiantCandidat);
         $etudiantRefCandidat = $_POST['liaisonCandidat'];
         $idPoste = $_POST['select'];
         $candidatTable = new votecandidatTable(connexion::getPdo());
@@ -41,10 +43,16 @@ if(!empty($_POST)){
         if($etudiantRefCandidat != ""){
             try{
                 $candidatRef = $candidatTable->findCandidatsByMatricule($etudiantRefCandidat);
-                $candidatTable->createCandidatWithRef($id,$etudiantCandidat->getMatricule(),$candidatRef->getMatricule());
+                if(isset($_FILES['image'])){
+                    $file = $_FILES['image'];
+                    $candidatTable->createCandidatWithImageRef($id,$etudiantCandidat->getMatricule(),$candidatRef->getMatricule(),$file);
+                }else{
+                    $candidatTable->createCandidatWithRef($id,$etudiantCandidat->getMatricule(),$candidatRef->getMatricule());
+                }
+                // $candidatTable->createCandidatWithRef($id,$etudiantCandidat->getMatricule(),$candidatRef->getMatricule());
                 $posteFind = $posteTable->findById($idPoste);
                 $idStatus =3;
-                $candidatTable->updateStatusCandidat($etudiantCandidat->getIdPers(),$idStatus,$posteFind->getNom());
+                $candidatTable->updateStatusCandidat($etudiantCandidat->getIdPers(),$idStatus,$posteFind->getNom(),$id);
                 http_response_code(200);
                 header('Location: '.$router->url('createcandidat',['id'=>$id]));
                 exit();
@@ -54,11 +62,21 @@ if(!empty($_POST)){
                 exit();
             }
         }else{
+
+            if(isset($_FILES['image'])){
+                $file = $_FILES['image'];
+                
+                $candidatTable->createCandidatWithImage($id,$etudiantCandidat->getMatricule(),$file,true);
+            }else{
+                $candidatTable->createCandidat($id,$etudiantCandidat->getMatricule());
+            }
+          
+            // $candidatTable->createCandidat($id,$etudiantCandidat->getMatricule());
            
-            $candidatTable->createCandidat($id,$etudiantCandidat->getMatricule());
             $posteFind = $posteTable->findById($idPoste);
+            
             $idStatus =3;
-            $candidatTable->updateStatusCandidat($etudiantCandidat->getIdPers(),$idStatus,$posteFind->getNom());
+            $candidatTable->updateStatusCandidat($etudiantCandidat->getIdPers(),$idStatus,$posteFind->getNom(),$id);
             http_response_code(200);
             header('Location: '.$router->url('createcandidat',['id'=>$id]));
             exit();
@@ -126,7 +144,7 @@ if(!empty($_POST)){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url("statistics",['id'=>$id])?>">
                                 <span class="uil uil-comparison"></span>
                                 Statistiques
                             </a>
@@ -199,7 +217,7 @@ if(!empty($_POST)){
                         <div class="content-col large">
                             <div class="form-wrap">
                                 <div class="form-inner">
-                                    <form id="form-setting" action="<?= $router->url('formcreatecandidat',['id'=>$id])?>" method="post">
+                                    <form id="form-setting" action="<?= $router->url('formcreatecandidat',['id'=>$id])?>" method="post"  enctype="multipart/form-data">
                                         <div>
                                             <div class="form-item">
                                                 <div class="title">Image de profil du candidat</div>
