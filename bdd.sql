@@ -7,7 +7,7 @@ CREATE TABLE Personnes(
     sexe VARCHAR(2) NOT NULL,
     email VARCHAR(255) ,
     icone VARCHAR(255),
-    PRIMARY KEY idPers
+    PRIMARY KEY (idPers)
 )
 
 CREATE TABLE Administrateurs(
@@ -139,4 +139,19 @@ CREATE TABLE VoteCandidat(
         REFERENCES Etudians (matricule)
         ON DELETE CASCADE
         ON UPDATE RESTRICT,
+)
+CREATE TABLE CombinaisonElection(
+    idElectionPrimaire INT UNSIGNED NOT NULL ,
+    idElectionSecondaire INT UNSIGNED NOT NULL ,
+    PRIMARY KEY (idElectionPrimaire,idElectionSecondaire)
+    CONSTRAINT st_const_Combin_Electone
+        FOREIGN KEY (idElectionPrimaire)
+        REFERENCES Election (idVote)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT,
+    CONSTRAINT st_const_Combin_Electtwo
+        FOREIGN KEY (idElectionSecondaire)
+        REFERENCES Election (idVote)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT
 )
