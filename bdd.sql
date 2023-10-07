@@ -49,7 +49,7 @@ CREATE TABLE Election(
     PRIMARY KEY idVote
 )
 CREATE TABLE PointDeVote(
-    idPointVote INT UNSIGNED NOT NULL AUTOINCREMENT,
+    idPointVote INT UNSIGNED NOT NULL AUTO_INCREMENT,
     adresseIp  VARCHAR(1000) NOT NULL,
     nom VARCHAR(1500) NOT NULL,
     adressePysique VARCHAR(2000) NOT NULL,
@@ -75,7 +75,7 @@ CREATE TABLE statuspersonne(
         ON UPDATE RESTRICT
 )
 CREATE TABLE PointDeVoteElection(
-    id INT UNSIGNED NOT NULL AUTOINCREMENT, 
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT, 
     idVote INT UNSIGNED NOT NULL ,
     idPointVote INT UNSIGNED NOT NULL ,
     UNIQUE (id),
@@ -141,9 +141,11 @@ CREATE TABLE VoteCandidat(
         ON UPDATE RESTRICT,
 )
 CREATE TABLE CombinaisonElection(
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT, 
     idElectionPrimaire INT UNSIGNED NOT NULL ,
     idElectionSecondaire INT UNSIGNED NOT NULL ,
-    PRIMARY KEY (idElectionPrimaire,idElectionSecondaire)
+    UNIQUE(id),
+    PRIMARY KEY (idElectionPrimaire,idElectionSecondaire),
     CONSTRAINT st_const_Combin_Electone
         FOREIGN KEY (idElectionPrimaire)
         REFERENCES Election (idVote)

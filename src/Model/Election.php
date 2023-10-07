@@ -28,6 +28,10 @@ class Election{
      * @var string
      */
     private $description;
+    /**
+     * @var int
+     */
+    private $electionType;
     
     public function getIdVote()
     {
@@ -91,6 +95,30 @@ class Election{
     public function setDescription(string $description)
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of electionType
+     *
+     * @return  int
+     */ 
+    public function getElectionType()
+    {
+        return $this->electionType;
+    }
+
+    /**
+     * Set the value of electionType
+     *
+     * @param  int  $electionType
+     *
+     * @return  self
+     */ 
+    public function setElectionType(int $electionType)
+    {
+        $this->electionType = $electionType;
 
         return $this;
     }

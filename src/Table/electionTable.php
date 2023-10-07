@@ -12,11 +12,12 @@ class electionTable extends Table{
     protected $tableMapping = Election::class;
     public function findElectionByIp(string $ip): ?Election
     {
-        $query = $this->pdo->prepare("SELECT election.idVote,election.designation,election.dateDebut,election.dateFin,election.etat FROM pointdevoteelection INNER JOIN pointdevote ON pointdevote.idPointVote = pointdevoteelection.idPointVote 
+        $query = $this->pdo->prepare("SELECT election.idVote,election.designation,election.dateDebut,election.dateFin,election.etat,election.electionType FROM pointdevoteelection INNER JOIN pointdevote ON pointdevote.idPointVote = pointdevoteelection.idPointVote 
         INNER JOIN election ON election.idVote = pointdevoteelection.idVote WHERE election.etat='En cours' AND pointdevote.adresseIp =:ip");
         $query->execute(['ip'=>$ip]);
         $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
         $result = $query->fetch();
+        
         if($result == false){
             throw new forbiddenElection();
         }
@@ -75,5 +76,59 @@ class electionTable extends Table{
         $query->bindParam(":etat",$etat);
         $query->bindParam(":id",$id);
         $query->execute();
+    }
+    public function updateElectionByName($designation,$description,$electionType,$id)
+    {
+        $query = $this->pdo->prepare("UPDATE $this->table SET designation=:designation , description =:description , electionType=:electionType WHERE idVote=:id");
+        $query->bindParam(":designation",$designation);
+        $query->bindParam(":description",$description);
+        $query->bindParam(":electionType",$electionType,PDO::PARAM_INT);
+        $query->bindParam(":id",$id,PDO::PARAM_INT);
+        $query->execute();
+        // $this->pdo->exec("UPDATE $this->table SET designation = '{$designation}' , description ='{$description}', electionType='{$electionType}' WHERE idVote = '{$id}'");
+         
+    }
+    public function findlElectionByType($type){
+        $query = $this->pdo->prepare("SELECT * FROM $this->table WHERE electionType=:type ORDER BY idVote DESC");
+        $query->bindParam(":type",$type);
+        $query->execute();
+        $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
+        $result = $query->fetchAll();
+        return $result;
+    }
+    public function combinerElection($idPrincipale,$idSecondaireElection)
+    {
+          $query =$this->pdo->prepare("INSERT INTO combinaisonelection SET 	idElectionPrimaire=:idPrimaire ,idElectionSecondaire=:electionSecondaire");
+          $query->bindParam(":idPrimaire",$idPrincipale);
+          $query->bindParam(":electionSecondaire",$idSecondaireElection);
+          $query->execute();
+
+    }
+    public function testCombinaisonElection(int $idElectionPrimaire, int $idElectionSecondaire)
+    {
+        $query = $this->pdo->prepare("SELECT COUNT(id) as found FROM combinaisonelection WHERE idElectionPrimaire=:idPrimaire AND idElectionSecondaire=:electionSecondaire");
+        $query->execute(['idPrimaire'=>$idElectionPrimaire,'electionSecondaire'=>$idElectionSecondaire]);
+        $query->setFetchMode(PDO::FETCH_ASSOC);
+        $result = $query->fetch();
+
+        return $result;
+    }
+    public function updateCombinedElections($idElectionSecondaire,$dateDebut,$dateFin,$status)
+    {
+      
+        $query = $this->pdo->prepare("UPDATE $this->table SET  dateDebut=:dateDebut, dateFin=:dateFin,etat=:etat WHERE idVote=:id");
+        $query->bindParam(":dateDebut",$dateDebut);
+        $query->bindParam(":dateFin",$dateFin);
+        $query->bindParam(':id',$idElectionSecondaire);
+        $query->bindParam(':etat',$status);
+        $query->execute();
+    }
+    public function findAllElectionAssociateWith($idPrimaryElection)
+    {
+        $query = $this->pdo->prepare("SELECT * FROM election INNER JOIN combinaisonelection ON combinaisonelection.idElectionSecondaire = election.idVote WHERE combinaisonelection.idElectionPrimaire =:id");
+        $query->execute(['id'=>$idPrimaryElection]);
+        $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
+        $results =$query->fetchAll();
+        return $results;
     }
 }

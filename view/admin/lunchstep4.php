@@ -13,11 +13,35 @@ $admin = $table->findPerson((int)$_SESSION['auth']);
 $electionTable = new electionTable(connexion::getPdo());
 $id = (int)$params['id'];
 $election = $electionTable->findElectionById($id);
+// dd($_POST);
 if(!empty($_POST) && $_POST['lance'] == "1"){
-    $electionTable->setEtat($id,"En cours");
-    http_response_code(200);
-    header("Location: ".$router->url("electionlunch",['id'=>$id]));
-    exit();
+    
+    if($election->getElectionType() == 0){
+        $electionTable->setEtat($id,"En cours");
+        http_response_code(200);
+        header("Location: ".$router->url("electionlunch",['id'=>$id]));
+        exit();
+    }else if($election->getElectionType() == 2){
+        http_response_code(200);
+        header("Location: ".$router->url("step4",['id'=>$id])."?message=cette election se lance directement lors du lancement du principale election auquel il est associe");
+        exit();
+    }else if($election->getElectionType() == 1){
+        $electionTable->setEtat($id,"En cours");
+        $electionsAssociateWith = $electionTable->findAllElectionAssociateWith($election->getIdVote());
+        
+        if(!empty($electionsAssociateWith))
+        {
+             foreach($electionsAssociateWith as $electionAssociate){
+                $electionTable->updateCombinedElections($electionAssociate->getIdVote(),$election->getDateDebut(),$election->getDateFin(),"En cours");
+             }
+            //  dd($electionsAssociateWith);
+             http_response_code(200);
+             header("Location: ".$router->url("viewelection",['id'=>$id]));
+            
+             exit();
+             
+        }
+    }
 }
 ?>
     <div class="content-wrap">
@@ -138,6 +162,9 @@ if(!empty($_POST) && $_POST['lance'] == "1"){
             <div class="content-inner">
                 <div class="launch-block">
                     <div class="content-row">
+                        <?php if(isset($_GET['message'])):?>
+                            <div class="alert" style="color:red"><?= $_GET['message']?></div>
+                        <?php endif?>
                         <div class="content-col large">
                             <div class="launch-steps">
                                 <div class="launch-step verify-details">Vérifier les détails</div>

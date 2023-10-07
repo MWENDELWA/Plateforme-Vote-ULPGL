@@ -21,12 +21,47 @@ $boostrap["anonymous"]="anonymous";
  Auth::startSession();
  Auth::checkVoteAuth();
  $matricule = $_SESSION['authVote'];
+ $tableEtudiant = new etudiantTable(connexion::getPdo());
+ $etudiant = $tableEtudiant->findEtudiantByMatricule($matricule);
+ $tableElection = new electionTable(connexion::getPdo());
+ $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
+ $electionId = $election->getIdVote();
+ $candidats = $tableElection->findCandidats($election);
+ if(!empty($_POST)){
  try{
-    $tableEtudiant = new etudiantTable(connexion::getPdo());
-    $etudiant = $tableEtudiant->findEtudiantByMatricule($matricule);
-    $tableElection = new electionTable(connexion::getPdo());
-    $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
-    $electionId = $election->getIdVote();
+    $electionAssocies = $tableElection->findAllElectionAssociateWith($electionId);
+    if(!empty($electionAssocies)){
+        $electionPrincipale = $election;
+        if(isset($_POST['page'])){
+            $page =(int)$_POST['page'];
+            $voteExprime = new voteExprimeTable(connexion::getPdo());
+            $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$electionPrincipale->getIdVote());
+            if($voteEtudiant->getReponse() != null){
+                    $size = sizeof($electionAssocies);
+                    if($page < $size){
+                        
+                        $election = $electionAssocies[$page];
+                        $electionId = $election->getIdVote();
+                        $page = $page +1;
+                    }
+                    else if($page >= $size){
+                    
+                        $electionAssocies = [];
+                    }
+            }
+            } else{
+                $page =0;
+                $voteExprime = new voteExprimeTable(connexion::getPdo());
+                $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$electionPrincipale->getIdVote());
+                if($voteEtudiant->getReponse() == null){
+                    $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
+                    $voteExprime->updateVote($matricule,$electionId,$reponse);
+                    $election = $electionAssocies[$page];
+                    $electionId = $election->getIdVote();
+                    $page = $page +1;
+                }
+        }
+    }
     /**
      * @var Etudiant
      */
@@ -37,20 +72,36 @@ $boostrap["anonymous"]="anonymous";
         $message = htmlentities("vous n'avez pas droit au vote");
         header('Location:'.$router->url('logout')."?message=$message"."&success=0");
         exit();
+        
     }else if($voteEtudiant->getReponse() != null){
-        $message = htmlentities("vous avez deja voter");
-        header('Location:'.$router->url('logout')."?message=$message"."&success=0");
-        exit();
+        if(isset($electionPrincipale)){
+            $message = "Vote effectuer avec succes";
+            header('Location:'.$router->url('logout')."?message=$message"."&success=1");
+            exit();
+        }else{
+            $message = htmlentities("vous avez deja voter");
+            header('Location:'.$router->url('logout')."?message=$message"."&success=0");
+            exit();
+        }
     }
-    if(!empty($_POST) && isset($_POST['matriculeCandidatVote'])){
+   
+    if(!empty($_POST) && isset($_POST['matriculeCandidatVote']) && empty($electionAssocies)){
             if($voteEtudiant->getReponse() == null){
+                // dd("her");
                 $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
                 $voteExprime->updateVote($matricule,$electionId,$reponse);
                 $message = "Vote effectuer avec succes";
                 header('Location:'.$router->url('logout')."?message=$message"."&success=1");
                 exit();
+                
             }
     }
+    if(!empty($_POST) && isset($_POST['matriculeCandidatVote']) && !empty($electionAssocies)){
+        if($voteEtudiant->getReponse() == null){
+            $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
+            $voteExprime->updateVote($matricule,$electionId,$reponse);
+        }
+}
  }catch(forbiddenElection $e){
    
     http_response_code(301);
@@ -61,7 +112,7 @@ $boostrap["anonymous"]="anonymous";
     header("Location:".$router->url('home')."?error=ne peut effectuer un vote");
     exit();
  }
-
+ }
 
 ?>
     <div class="container">
@@ -132,12 +183,23 @@ $boostrap["anonymous"]="anonymous";
                                     </div>
                                 </div>
                             </div>
+                            <?php if(empty($electionAssocies)): ?>
                             <div class="modal-footer">
                                 <form action="<?=$router->url('userVote') ?>" method = "POST" class="mx-auto">
                                     <input type="text" id ="matrCand" name="matriculeCandidatVote" value=" "style="display: none;">
                                     <button class="btn btn-success" data-bs-dismiss="modal">Enregistrez votre choix</button>
                                 </form>
                             </div>
+                            <?php endif?>
+                            <?php if(!empty($electionAssocies)):?>
+                            <div class="modal-footer">
+                                <form action="<?=$router->url('userVote') ?>" method = "POST" class="mx-auto">
+                                    <input type="text" id ="matrCand" name="matriculeCandidatVote" value=" "style="display: none;">
+                                    <input type="text" id ="matrCand" name="page" style="display: none;" value=<?=$page?>>
+                                    <button class="btn btn-success" data-bs-dismiss="modal">Enregistrez votre choix</button>
+                                </form>
+                            </div>
+                            <?php endif?>
                         </div>
                     </div>
                 </div>

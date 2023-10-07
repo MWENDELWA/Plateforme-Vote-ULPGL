@@ -3,6 +3,7 @@ namespace App\Table;
 
 use App\Model\Election;
 use App\Model\Urne;
+use DateTime;
 use PDO;
 class tableUrne extends Table {
     protected $table = 'pointdevote';
@@ -62,4 +63,5 @@ class tableUrne extends Table {
         $result = $query->fetchAll();
         return $result;
     }
+
 }

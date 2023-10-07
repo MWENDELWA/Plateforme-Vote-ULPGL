@@ -25,7 +25,7 @@ if(!empty($_POST)){
         $urneTable = new tableUrne(connexion::getPdo());
         $tablePointVote = new tablePointVote(connexion::getPdo());
         $adresseIp =  $_SERVER['REMOTE_ADDR'];
-        $statusPointDeVote =  $tablePointVote->getStatusPointVote($adresseIp); //essai de savoir si la machine a un jour ete configurer si non on lance une exeception qui sera capturer pour un enregistrement dans la base de donne de la machine
+        $statusPointDeVote =  $tablePointVote->getStatusPointVote($adresseIp); //essaye de savoir si la machine a un jour ete configurer si non on lance une exeception qui sera capturer pour un enregistrement dans la base de donne de la machine
         
         $urne = $urneTable->findUrneByIp($adresseIp);
         $match = $urneTable->testAssociation($election->getIdVote(),$urne->getIdPointVote());

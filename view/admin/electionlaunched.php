@@ -16,10 +16,31 @@ $election = $electionTable->findElectionById($id);
 $date = new DateTimeImmutable((string)$election->getDateDebut());
 $dateFin = new DateTimeImmutable((string)$election->getDateFin());
 if(!empty($_POST) && $_POST['lance'] == "0"){
-    $electionTable->setEtat($id,"Stopper");
-    http_response_code(200);
-    header("Location: ".$router->url("viewelection",['id'=>$id]));
-    exit();
+    if($election->getElectionType() == 0){
+        $electionTable->setEtat($id,"Stopper");
+        http_response_code(200);
+        header("Location: ".$router->url("viewelection",['id'=>$id]));
+        exit(); 
+    }else if($election->getElectionType()==2)
+    {
+        http_response_code(200);
+        header("Location: ".$router->url("electionlunch",['id'=>$id])."?message=pour stopper cette election veuillez stoper l'election principale auqel il est associer");
+        exit();
+    }else if($election->getElectionType()==1)
+    {
+        $electionTable->setEtat($id,"Stopper");
+        $electionsAssociateWith = $electionTable->findAllElectionAssociateWith($election->getIdVote());
+        if(!empty($electionsAssociateWith))
+        {
+             foreach($electionsAssociateWith as $electionAssociate){
+                $electionTable->updateCombinedElections($electionAssociate->getIdVote(),$election->getDateDebut(),$election->getDateFin(),"Stopper");
+             }
+            
+        }
+        http_response_code(200);
+        header("Location: ".$router->url("viewelection",['id'=>$id]));
+        exit(); 
+    }
 }
 ?>
 <div class="content-wrap">
@@ -140,6 +161,9 @@ if(!empty($_POST) && $_POST['lance'] == "0"){
             <div class="content-inner">
                 <div class="preview-block">
                     <div class="content-row">
+                    <?php if(isset($_GET['message'])):?>
+                            <div class="alert" style="color:red"><?= $_GET['message']?></div>
+                        <?php endif?>
                         <div class="content-col large">
                             <div class="preview-item">
                                 <div class="title green">Votre élection est lancée</div>

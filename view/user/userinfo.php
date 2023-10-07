@@ -16,12 +16,19 @@ if(isset($_SESSION['matricule'])){
         try{
             $table = new etudiantTable(connexion::getPdo());
             $etudiant = $table->findEtudiantByMatricule($matricule);
+            
             $tableElection = new electionTable(connexion::getPdo());
             $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
             $electionI =(int)$election->getIdVote();
             $tableVoteExprime = new voteExprimeTable(connexion::getPdo());
             $voteEtudiant = $tableVoteExprime->findVoteByEtudiant($etudiant->getMatricule(),$election->getIdVote());
             if($voteEtudiant == false){
+                if($election->getElectionType()==1){
+                     $electionAssociees = $tableElection->findAllElectionAssociateWith($election->getIdVote());
+                     foreach($electionAssociees as $associateElection){
+                        $tableVoteExprime->exprimeVote($matricule,$associateElection->getIdVote());
+                     }
+                }
                 $tableVoteExprime->exprimeVote($matricule,$electionI);
                 $message = htmlentities(" peut aller voter");
             }else{

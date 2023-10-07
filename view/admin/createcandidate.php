@@ -21,7 +21,6 @@ $id = (int)$params['id'];
 $election = $electionTable->findElectionById($id);
 $posteTable = new posteTable(connexion::getPdo());
 $postes = $posteTable->getAllPost($id);
-
 if(!empty($_POST)){
 
     try{
@@ -30,6 +29,7 @@ if(!empty($_POST)){
         $etudiantCandidat = $etudiantTable->findEtudiantByMatricule($matricule);
         // dd($etudiantCandidat);
         $etudiantRefCandidat = $_POST['liaisonCandidat'];
+        // dd($_POST);
         $idPoste = $_POST['select'];
         $candidatTable = new votecandidatTable(connexion::getPdo());
         try{
