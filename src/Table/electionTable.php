@@ -12,7 +12,7 @@ class electionTable extends Table{
     protected $tableMapping = Election::class;
     public function findElectionByIp(string $ip): ?Election
     {
-        $query = $this->pdo->prepare("SELECT election.idVote,election.designation,election.dateDebut,election.dateFin,election.etat,election.electionType FROM pointdevoteelection INNER JOIN pointdevote ON pointdevote.idPointVote = pointdevoteelection.idPointVote 
+        $query = $this->pdo->prepare("SELECT election.idVote,election.designation,election.dateDebut,election.dateFin,election.etat,election.electionType,election.electionTriage FROM pointdevoteelection INNER JOIN pointdevote ON pointdevote.idPointVote = pointdevoteelection.idPointVote 
         INNER JOIN election ON election.idVote = pointdevoteelection.idVote WHERE election.etat='En cours' AND pointdevote.adresseIp =:ip");
         $query->execute(['ip'=>$ip]);
         $query->setFetchMode(PDO::FETCH_CLASS,$this->tableMapping);
@@ -23,13 +23,39 @@ class electionTable extends Table{
         }
         return $result;
     }
-    public function findCandidats(Election $election): array
+    public function findCandidats(Election $election,$parameter=""): array
     {
-        $query = $this->pdo->prepare("SELECT DISTINCT etudiants.matricule FROM election INNER JOIN votecandidat ON votecandidat.idVote =:id INNER JOIN etudiants ON etudiants.matricule = votecandidat.matricule WHERE candidatRef IS NULL");
-        $query->execute(['id'=>$election->getIdVote()]);
-        $query->setFetchMode(PDO::FETCH_CLASS,Etudiant::class);
-        $results =$query->fetchAll();
+        
+        if($election->getElectionTriage() == 0){
+            $query = $this->pdo->prepare("SELECT DISTINCT etudiants.matricule FROM election INNER JOIN votecandidat ON votecandidat.idVote =:id INNER JOIN etudiants ON etudiants.matricule = votecandidat.matricule WHERE candidatRef IS NULL");
+            $query->execute(['id'=>$election->getIdVote()]);
+            $query->setFetchMode(PDO::FETCH_CLASS,Etudiant::class);
+            $results =$query->fetchAll();
+        }else if($election->getElectionTriage()==1){
+            $query = $this->pdo->prepare("SELECT DISTINCT etudiants.matricule FROM election INNER JOIN votecandidat ON votecandidat.idVote =:id INNER JOIN etudiants ON etudiants.matricule = votecandidat.matricule WHERE candidatRef IS NULL AND etudiants.faculte=:faculte");
+            $query->execute(['id'=>$election->getIdVote(),'faculte'=>$parameter]);
+            $query->setFetchMode(PDO::FETCH_CLASS,Etudiant::class);
+            $results =$query->fetchAll();
+        }else if($election->getElectionTriage()==2){
+            $query = $this->pdo->prepare("SELECT DISTINCT etudiants.matricule FROM election INNER JOIN votecandidat ON votecandidat.idVote =:id INNER JOIN etudiants ON etudiants.matricule = votecandidat.matricule WHERE candidatRef IS NULL AND etudiants.promotion=:promotion");
+            $query->execute(['id'=>$election->getIdVote(),'promotion'=>$parameter]);
+            $query->setFetchMode(PDO::FETCH_CLASS,Etudiant::class);
+            $results =$query->fetchAll();
+        }
       
+        $etudiants =[];
+        $etudiantTable = new etudiantTable(connexion::getPdo());
+        for($i=0; $i < (int)count($results); $i++){
+              $etudiants[$i] = $etudiantTable->findEtudiantByMatricule($results[$i]->getMatricule());
+        }
+        return $etudiants;
+    }
+    public function findAllCandidats(Election $election,$parameter=""): array
+    {
+            $query = $this->pdo->prepare("SELECT DISTINCT etudiants.matricule FROM election INNER JOIN votecandidat ON votecandidat.idVote =:id INNER JOIN etudiants ON etudiants.matricule = votecandidat.matricule WHERE candidatRef IS NULL");
+            $query->execute(['id'=>$election->getIdVote()]);
+            $query->setFetchMode(PDO::FETCH_CLASS,Etudiant::class);
+            $results =$query->fetchAll();
         $etudiants =[];
         $etudiantTable = new etudiantTable(connexion::getPdo());
         for($i=0; $i < (int)count($results); $i++){
@@ -77,12 +103,13 @@ class electionTable extends Table{
         $query->bindParam(":id",$id);
         $query->execute();
     }
-    public function updateElectionByName($designation,$description,$electionType,$id)
+    public function updateElectionByName($designation,$description,$electionType,$typeTriageElection,$id)
     {
-        $query = $this->pdo->prepare("UPDATE $this->table SET designation=:designation , description =:description , electionType=:electionType WHERE idVote=:id");
+        $query = $this->pdo->prepare("UPDATE $this->table SET designation=:designation , description =:description , electionType=:electionType ,electionTriage =:electionTriage WHERE idVote=:id");
         $query->bindParam(":designation",$designation);
         $query->bindParam(":description",$description);
         $query->bindParam(":electionType",$electionType,PDO::PARAM_INT);
+        $query->bindParam("electionTriage",$typeTriageElection);
         $query->bindParam(":id",$id,PDO::PARAM_INT);
         $query->execute();
         // $this->pdo->exec("UPDATE $this->table SET designation = '{$designation}' , description ='{$description}', electionType='{$electionType}' WHERE idVote = '{$id}'");

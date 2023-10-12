@@ -17,7 +17,7 @@ if(!empty($_POST)){
     $nom = $_POST['nom'];
     $candidatMax = $_POST['max'];
     $candidatMin = $_POST['min'];
-    $required = $_POST['isRequired'];
+    $required = isset($_POST['isRequired'])?$_POST['isRequired']:"1";
     $siege = $_POST['siege'];
     $posteTable = new posteTable(connexion::getPdo());
     $posteTable->createPoste($nom,$candidatMax,$candidatMin,$siege,$required,$id);

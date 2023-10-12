@@ -26,16 +26,19 @@ if(isset($_POST['matricule'])){
 ?>
 <?php if(isset($candidat)):?>
     <div class="candidate">
-        <img src="<?=$candidat->getIcone()?>" alt="candidate 1">
+        <div class="candidate-img">
+            <img src="<?= $candidat->getIcone()?>" alt="candidate-img" width="150">
+        </div>
         <p class="candidate-name"><?= $candidat->getNom()?> <?= $candidat->getPostNom()?> <?= $candidat->getPrenom()?></p>
-        <span class="description"><?= $tableEtudiant->findCommentEtudiant($candidat->getMatricule())?></span>
    </div>
    <?php if(!empty($suppleants)):?>
     <?php foreach($suppleants as $suppleant):?>
         <div class="candidate">
-            <img src="<?= $suppleant->getIcone()?>" alt="candidate 1">
+        <div class="candidate-img">
+            <img src="<?= $candidat->getIcone()?>" alt="candidate-img" width="150">
+        </div>
             <p class="candidate-name"><?= $suppleant->getNom()?> <?= $suppleant->getPostNom()?> <?= $suppleant->getPrenom()?></p>
-            <span class="description"><?=  $tableEtudiant->findCommentEtudiant($suppleant->getMatricule())?></span>
+    
         </div>
         <?php endforeach ?>
     <?php endif?>

@@ -21,51 +21,73 @@ $boostrap["anonymous"]="anonymous";
  Auth::startSession();
  Auth::checkVoteAuth();
  $matricule = $_SESSION['authVote'];
- $tableEtudiant = new etudiantTable(connexion::getPdo());
- $etudiant = $tableEtudiant->findEtudiantByMatricule($matricule);
- $tableElection = new electionTable(connexion::getPdo());
- $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
- $electionId = $election->getIdVote();
- $candidats = $tableElection->findCandidats($election);
- if(!empty($_POST)){
+
  try{
+    $tableEtudiant = new etudiantTable(connexion::getPdo());
+    $etudiant = $tableEtudiant->findEtudiantByMatricule($matricule);
+    $tableElection = new electionTable(connexion::getPdo());
+    $election = $tableElection->findElectionByIp($_SERVER['REMOTE_ADDR']);
+    $electionId = $election->getIdVote();
+    $candidats = $tableElection->findCandidats($election);
+    
+if(!empty($_POST)){
     $electionAssocies = $tableElection->findAllElectionAssociateWith($electionId);
     if(!empty($electionAssocies)){
+        
         $electionPrincipale = $election;
         if(isset($_POST['page'])){
             $page =(int)$_POST['page'];
             $voteExprime = new voteExprimeTable(connexion::getPdo());
             $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$electionPrincipale->getIdVote());
+           
             if($voteEtudiant->getReponse() != null){
                     $size = sizeof($electionAssocies);
+                   
                     if($page < $size){
                         
                         $election = $electionAssocies[$page];
+                        $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$election->getIdVote());
                         $electionId = $election->getIdVote();
-                        $page = $page +1;
-                    }
-                    else if($page >= $size){
+                        if($voteEtudiant->getReponse() == null){
+                            $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
+                            $voteExprime->updateVote($matricule,$electionId,$reponse);
+                        }
+                        if(($page + 1) < $size){
+                            $page = $page +1;
+                            $election = $electionAssocies[$page];
+                            $electionId = $election->getIdVote();
+                        }else if($page >= $size){
                     
-                        $electionAssocies = [];
+                            $electionAssocies = [];
+                        }
+                        
                     }
+                    
             }
             } else{
                 $page =0;
                 $voteExprime = new voteExprimeTable(connexion::getPdo());
                 $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$electionPrincipale->getIdVote());
                 if($voteEtudiant->getReponse() == null){
+                    
                     $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
                     $voteExprime->updateVote($matricule,$electionId,$reponse);
                     $election = $electionAssocies[$page];
                     $electionId = $election->getIdVote();
-                    $page = $page +1;
                 }
         }
     }
+}
     /**
      * @var Etudiant
      */
-    $candidats = $tableElection->findCandidats($election);
+    if($election->getElectionTriage() == 0){
+        $candidats = $tableElection->findCandidats($election);
+     }else if($election->getElectionTriage() == 1){
+        $candidats = $tableElection->findCandidats($election,$etudiant->getFaculte());
+     }else if($election->getElectionTriage()==2){
+        $candidats = $tableElection->findCandidats($election,$etudiant->getPromotion());
+     }
     $voteExprime = new voteExprimeTable(connexion::getPdo());
     $voteEtudiant = $voteExprime->findVoteByEtudiant($matricule,$electionId);
     if($voteEtudiant == false){
@@ -96,12 +118,13 @@ $boostrap["anonymous"]="anonymous";
                 
             }
     }
-    if(!empty($_POST) && isset($_POST['matriculeCandidatVote']) && !empty($electionAssocies)){
-        if($voteEtudiant->getReponse() == null){
-            $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
-            $voteExprime->updateVote($matricule,$electionId,$reponse);
-        }
-}
+//     if(!empty($_POST) && isset($_POST['matriculeCandidatVote']) && !empty($electionAssocies)){
+//         if($voteEtudiant->getReponse() == null){
+           
+//             $reponse = password_hash($_POST['matriculeCandidatVote'],PASSWORD_BCRYPT);
+//             $voteExprime->updateVote($matricule,$electionId,$reponse);
+//         }
+// }
  }catch(forbiddenElection $e){
    
     http_response_code(301);
@@ -111,7 +134,6 @@ $boostrap["anonymous"]="anonymous";
     http_response_code(301);
     header("Location:".$router->url('home')."?error=ne peut effectuer un vote");
     exit();
- }
  }
 
 ?>
@@ -146,16 +168,20 @@ $boostrap["anonymous"]="anonymous";
                             <div class="candidates-box">
                                 <div class="candidates">
                                   <div class="candidate">
-                                        <img src="<?=$candidat->getIcone()?>" alt="candidate 1">
+                                       <div class="candidate-img">
+                                            <img src="<?= $candidat->getIcone()?>" alt="candidate-img" width="150">
+                                        </div>
                                         <p class="candidate-name"><?= $candidat->getNom()?> <?= $candidat->getPostNom()?> <?= $candidat->getPrenom()?></p>
-                                        <span class="description"><?= $tableEtudiant->findCommentEtudiant($candidat->getMatricule())?></span>
+                                        <span class="description"><?= $tableEtudiant->findCommentEtudiant($candidat->getMatricule(),$election->getIdVote())?></span>
                                     </div>
                                     <?php if(!empty($suppleants = $tableEtudiant->findSuppleants($election,$candidat->getMatricule()))):?>
                                         <?php foreach($suppleants as $suppleant):?>
                                     <div class="candidate">
-                                        <img src="<?= $suppleant->getIcone()?>" alt="candidate 1">
+                                        <div class="candidate-img">
+                                            <img src="<?= $candidat->getIcone()?>" alt="candidate-img" width="150">
+                                        </div>
                                         <p class="candidate-name"><?= $suppleant->getNom()?> <?= $suppleant->getPostNom()?> <?= $suppleant->getPrenom()?></p>
-                                        <span class="description"><?=  $tableEtudiant->findCommentEtudiant($suppleant->getMatricule())?></span>
+                                        <span class="description"><?=  $tableEtudiant->findCommentEtudiant($suppleant->getMatricule(),$election->getIdVote())?></span>
                                     </div>
                                     <?php endforeach ?>
                                     <?php endif?>

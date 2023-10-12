@@ -18,7 +18,7 @@ $id = (int)$params['id'];
 $election = $electionTable->findElectionById($id);
 $posteTable = new posteTable(connexion::getPdo());
 $postes = $posteTable->getAllPost($id);
-$candidats = $electionTable->findCandidats($election);
+$candidats = $electionTable->findAllCandidats($election);
 $tableEtudiant = new etudiantTable(connexion::getPdo());
 ?>
     <div class="content-wrap">
@@ -193,7 +193,7 @@ $tableEtudiant = new etudiantTable(connexion::getPdo());
                                         </div>
                                     </td>
                                     <td><?= $candidat->getNom()?> <?=$candidat->getPostNom()?> <?= $candidat->getPrenom()?></td>
-                                    <td><?=  $tableEtudiant->findCommentEtudiant($candidat->getMatricule())?></td>
+                                    <td><?=  $tableEtudiant->findCommentEtudiant($candidat->getMatricule(),$election->getIdVote())?></td>
                                     <td class="position-action-btns action-btns">
                                         <div class="dropdown-btns">
                                             <div class="dropdown-btn">
@@ -210,7 +210,7 @@ $tableEtudiant = new etudiantTable(connexion::getPdo());
                                         </div>
                                     </td>
                                     <td><?= $suppleant->getNom()?> <?=$suppleant->getPostNom()?> <?= $suppleant->getPrenom()?></td>
-                                    <td><?=  $tableEtudiant->findCommentEtudiant($suppleant->getMatricule())?></td>
+                                    <td><?=  $tableEtudiant->findCommentEtudiant($suppleant->getMatricule(),$election->getIdVote())?></td>
                                     <td class="position-action-btns action-btns">
                                         <div class="dropdown-btns">
                                             <div class="dropdown-btn">

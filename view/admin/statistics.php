@@ -27,13 +27,34 @@ if($etatElection == "En cours"){
     $error = "cette election est encore en construction veuillez lancer l'election pour avoir acces au resultat du vote";
 }else{
 
-    $candidats = $electionTable->findCandidats($election);
+    $candidats = $electionTable->findAllCandidats($election);
+    if($election->getElectionTriage() != 0){
+        if($election->getElectionTriage() == 1){
+            $facultes =['FSTA','FMED','DROIT','THEOLOGIE','SANTE'];
+            $faculte=[];
+            foreach($candidats as $candidat){
+                if((in_array($candidat->getFaculte(),$facultes))&&!in_array($candidat->getFaculte(),$faculte)){
+                    array_push($faculte,$candidat->getFaculte());
+                }   
+            }
+           
+        }else if($election->getElectionTriage()==2){
+            $promotions =['G0','G1','G2','G3','TECH1','TECH2','DOC1','DOC2','DOC3','DOC4','L1','L2'];
+            $promotion  =[];
+            foreach($candidats as $candidat){
+                if((in_array($candidat->getPromotion(),$promotions)&& !in_array([$candidat->getPromotion(),$candidat->getFaculte()],$promotion))){
+                    array_push($promotion,[$candidat->getPromotion(),$candidat->getFaculte()]);
+                }
+            }
+        }
+    }
     $voteExprimeTable = new voteExprimeTable(connexion::getPdo());
     $numberVoters = $voteExprimeTable->findNumberOfVoters($id);
     if($numberVoters == 0)
     {
         $error = "Aucun vote n'a etait effectuer pour cet election";
     }else{
+        
        $voteExprimeTable->attribueVoixCandidats($candidats,$id);
        $votecandidat = new votecandidatTable(connexion::getPdo());
     }
@@ -162,22 +183,70 @@ if($etatElection == "En cours"){
                     <div class="content-row">
                         <div class="content-col large">
                             <div class="bars-items">
-                                <?php foreach($candidats as $candidat):?>
-                                <div class="progress-bar-item">
-                                    <div class="head">
-                                        <div class="left">
-                                            <div class="name-btn">Nom</div>
-                                            <p style="width: 90%;" data-value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>"><?= $candidat->getNom()." ".$candidat->getPostNom()." ".$candidat->getPrenom()?></p>
+                                <?php if($election->getElectionTriage()==0):?>
+                                    <?php foreach($candidats as $candidat):?>
+                                        <div class="progress-bar-item">
+                                            <div class="head">
+                                                <div class="left">
+                                                    <div class="name-btn">Nom</div>
+                                                        <p style="width: 90%;" data-value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>"><?= $candidat->getNom()." ".$candidat->getPostNom()." ".$candidat->getPrenom()?></p>
+                                                </div>
+                                                <div class="voter-number"><?= $votecandidat->findVoixCandidat($candidat->getMatricule(),$id)?></div>
+                                            </div>
+                                            <progress max="100" value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>" class="html5">
+                                                <div class="progress-bar">
+                                                    <span style="width: 20%"><?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>%</span>
+                                                </div>
+                                            </progress>
                                         </div>
-                                        <div class="voter-number"><?= $votecandidat->findVoixCandidat($candidat->getMatricule(),$id)?></div>
-                                    </div>
-                                    <progress max="100" value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>" class="html5">
-                                        <div class="progress-bar">
-                                            <span style="width: 20%"><?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>%</span>
-                                        </div>
-                                    </progress>
-                                </div>
-                                <?php endforeach?>
+                                    <?php endforeach?>
+                                <?php endif?>
+                                <?php if($election->getElectionTriage() == 1):?>
+                                    <?php foreach($faculte as $fac):?>
+                                        <div class="alert" style="color:red">Pour la faculte de <?=$fac?></div>
+                                        <?php foreach($candidats as $candidat):?>
+                                            <?php if($candidat->getFaculte() == $fac):?>      
+                                                <div class="progress-bar-item">
+                                                    <div class="head">
+                                                            <div class="left">
+                                                                <div class="name-btn">Nom</div>
+                                                                <p style="width: 90%;" data-value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>"><?= $candidat->getNom()." ".$candidat->getPostNom()." ".$candidat->getPrenom()?></p>
+                                                            </div>
+                                                        <div class="voter-number"><?= $votecandidat->findVoixCandidat($candidat->getMatricule(),$id)?></div>
+                                                    </div>
+                                                    <progress max="100" value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>" class="html5">
+                                                        <div class="progress-bar">
+                                                            <span style="width: 20%"><?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>%</span>
+                                                        </div>
+                                                    </progress>
+                                                </div>
+                                            <?php endif?>
+                                        <?php endforeach?>
+                                    <?php endforeach?>
+                                <?php endif?>
+                                <?php if($election->getElectionTriage()==2):?>
+                                    <?php foreach($promotion as $prom):?>
+                                        <div class="alert" style="color:red">Pour la promotion de <?=$prom[0]?> de <?= $prom[1]?></div>
+                                        <?php foreach($candidats as $candidat):?>
+                                            <?php if(($candidat->getPromotion() == $prom[0])&&($candidat->getFaculte() == $prom[1])):?>      
+                                                <div class="progress-bar-item">
+                                                    <div class="head">
+                                                            <div class="left">
+                                                                <div class="name-btn">Nom</div>
+                                                                <p style="width: 90%;" data-value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>"><?= $candidat->getNom()." ".$candidat->getPostNom()." ".$candidat->getPrenom()?></p>
+                                                            </div>
+                                                        <div class="voter-number"><?= $votecandidat->findVoixCandidat($candidat->getMatricule(),$id)?></div>
+                                                    </div>
+                                                    <progress max="100" value="<?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>" class="html5">
+                                                        <div class="progress-bar">
+                                                            <span style="width: 20%"><?= round(($votecandidat->findVoixCandidat($candidat->getMatricule(),$id)/$numberVoters)*100,3)?>%</span>
+                                                        </div>
+                                                    </progress>
+                                                </div>
+                                            <?php endif?>
+                                        <?php endforeach?>
+                                    <?php endforeach?>
+                                <?php endif?>
                             </div>
                         </div>
                     </div>

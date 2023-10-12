@@ -16,11 +16,11 @@ $id = (int)$params['id'];
 $election = $electionTable->findElectionById($id);
 $primaryElections = $electionTable->findlElectionByType(1);
 if(!empty($_POST)){
-        dd($_POST);
          $electionName = $_POST['election-name'];
          $nomConcepteur = $_POST['name'];
          $email = $_POST['email'];
-         $electionDescription = $_POST['election_description'];
+         $electionDescription = isset($_POST['election_description'])?$_POST['election_description']:0;
+         $typeTriageElection = isset($_POST['triageCandidatBy'])?$_POST['triageCandidatBy']:0;
          $electionType =(int)$_POST['electionType'];
          $electionPrincipaleId = (isset($_POST['principaleElection'])) ?$_POST['principaleElection'] :0;
          if($electionType == 2){
@@ -34,7 +34,8 @@ if(!empty($_POST)){
             }
             
          }
-         $electionTable->updateElectionByName($electionName,$electionDescription,$electionType,$id);
+         
+         $electionTable->updateElectionByName($electionName,$electionDescription,$electionType,$typeTriageElection,$id);
          http_response_code(200);
          header('Location: '.$router->url('settings',['id'=>$id]));
          exit();
@@ -234,9 +235,9 @@ if(!empty($_POST)){
                                                         <div class="title">Selectionner le type de triage des candidats pour cette election</div>
                                                         <div class="info">
                                                             <select name="triageCandidatBy" id="">
-                                                                <option value="0">tous</option>
-                                                                <option value="1">faculte</option>
-                                                                <option value="2">promotion</option>
+                                                                <option value="0" <?php if((int)$election->getElectionTriage() == 0 ):?> selected <?php endif?>>tous</option>
+                                                                <option value="1"<?php if((int)$election->getElectionTriage() == 1):?> selected <?php endif?>>faculte</option>
+                                                                <option value="2"<?php if((int)$election->getElectionTriage() == 2 ):?> selected <?php endif?>>promotion</option>
                                                             </select>
                                                         </div>
                                                     <?php endif?>

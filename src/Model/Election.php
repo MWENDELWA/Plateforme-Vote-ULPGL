@@ -32,6 +32,10 @@ class Election{
      * @var int
      */
     private $electionType;
+    /**
+     * @var int
+     */
+    private $electionTriage;
     
     public function getIdVote()
     {
@@ -119,6 +123,30 @@ class Election{
     public function setElectionType(int $electionType)
     {
         $this->electionType = $electionType;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of electionTriage
+     *
+     * @return  int
+     */ 
+    public function getElectionTriage()
+    {
+        return $this->electionTriage;
+    }
+
+    /**
+     * Set the value of electionTriage
+     *
+     * @param  int  $electionTriage
+     *
+     * @return  self
+     */ 
+    public function setElectionTriage(int $electionTriage)
+    {
+        $this->electionTriage = $electionTriage;
 
         return $this;
     }

@@ -42,6 +42,7 @@ class voteExprimeTable extends Table{
     {
         $voteCandidat = new votecandidatTable(connexion::getPdo());
         $voteCandidat->initialiseDepouillement($electionId);
+        
         foreach($candidats as $candidat){
              $matricule = $candidat->getMatricule();
             $voix[]=[$matricule,0];
@@ -51,9 +52,11 @@ class voteExprimeTable extends Table{
         $query->execute(['id'=>$electionId]);
         $query->setFetchMode(PDO::FETCH_ASSOC);
         $reponses = $query->fetchAll();
+        
         foreach($reponses as $reponse){
             foreach($candidats as $candidat){
                 if(password_verify($candidat->getMatricule(),$reponse['reponse'])){
+                    
                         $voteCandidat->updateVoixCandidat($candidat->getMatricule(),$electionId);
                 }
             }

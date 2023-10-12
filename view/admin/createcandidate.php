@@ -189,6 +189,9 @@ if(!empty($_POST)){
             </div>
         </div>
         <div class="content">
+            <?php if(isset($_GET['error'])):?>
+                <div class="alert" style="color:red"><?= $_GET['error']?></div>
+                <?php endif?>
             <div class="header">
                 <div class="uil uil-bars mobile-nav-button"></div>
                 <!-- For mobile nav-->

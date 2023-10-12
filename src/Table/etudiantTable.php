@@ -31,14 +31,13 @@ class etudiantTable extends Table{
         
         return $result;
     }
-    public function findCommentEtudiant(int $matricule):?string
+    public function findCommentEtudiant(int $matricule,int $electionId):?string
     {
         
-        $query = $this->pdo->prepare("SELECT statuspersonne.commentaire FROM statuspersonne INNER JOIN etudiants ON statuspersonne.idPers = etudiants.idPers WHERE etudiants.matricule =:matricule");
-        $query->execute(['matricule'=>$matricule]);
+        $query = $this->pdo->prepare("SELECT statuspersonne.commentaire FROM statuspersonne INNER JOIN etudiants ON statuspersonne.idPers = etudiants.idPers WHERE etudiants.matricule =:matricule AND statuspersonne.idVote=:idvote");
+        $query->execute(['matricule'=>$matricule,'idvote'=>$electionId]);
         $query->setFetchMode(PDO::FETCH_OBJ);
         $result = $query->fetch();
-        // dd($result);
         return $result->commentaire;
     }
     public function findSuppleants(Election $election,int $matricule): ?array

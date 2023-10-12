@@ -69,7 +69,7 @@ if(isset($_SESSION['matricule'])){
             <div class="page-contents">
                 <div class="user-info">
                     <div class="title">
-                        <h1 class="page-title">Election du Porte Parole des Étudiant</h1>
+                        <h1 class="page-title"><?= $election->getDesignation()?></h1>
                     </div>
                     <div class="centered-box">
                         <div class="user-image">
