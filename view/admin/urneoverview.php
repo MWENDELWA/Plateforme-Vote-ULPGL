@@ -36,7 +36,7 @@ if(!empty($_GET['error'])){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="../election-settings/election-settings.html">
+                            <a href="<?= $router->url('settings',['id'=>$id])?>">
                                 <span class="uil uil-setting"></span>
                                 Paramètre
                             </a>

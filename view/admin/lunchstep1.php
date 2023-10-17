@@ -39,7 +39,7 @@ if($election->getEtat() == "En cours"){
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="#">
+                            <a href="<?= $router->url('settings',['id'=>$id])?>">
                                 <span class="uil uil-setting"></span>
                                 Paramètre
                             </a>

@@ -33,54 +33,54 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
 
 ?>
     <div class="content-wrap">
-        <div class="sidebar">
+    <div class="sidebar">
             <div class="logo">
                 <a href="adminhome.html">
-                    <img src="../../assets/img/app-logo.png" alt="logo">
+                    <img src="../assets/img/app-logo.png" alt="logo">
                 </a>
             </div>
             <div class="nav">
                 <div class="nav-block">
                     <div class="nav-title">Menu</div>
                     <div class="nav-items">
-                        <div class="nav-item">
-                        <a href="<?= $router->url('viewelection',['id'=>$id])?>">
+                        <div class="nav-item active">
+                            <a href="<?= $router->url('viewelection',['id'=>$id])?>">
                                 <span class="uil uil-postcard"></span>
                                 Aperçu
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="../election-settings/election-settings.html">
+                            <a href="<?= $router->url('settings',['id'=>$id])?>">
                                 <span class="uil uil-setting"></span>
                                 Paramètre
                             </a>
                         </div>
                         <div class="nav-item">
-                        <a href="<?=$router->url('allposte',['id'=>$id])?>">
+                            <a href="<?=$router->url('allposte',['id'=>$id])?>">
                                 <span class="uil uil-signal-alt-3"></span>
                                 Poste
                             </a>
                         </div>
                         <div class="nav-item">
-                        <a href="<?= $router->url("createcandidat",['id'=>$id])?>">
+                            <a href="<?= $router->url("createcandidat",['id'=>$id])?>">
                                 <span class="uil uil-user-plus"></span>
                                 Candidat(e)s
                             </a>
                         </div>
-                        <div class="nav-item active">
+                        <div class="nav-item">
                         <a href="<?= $router->url('allvoters',['id'=>$id])?>">
                                 <span class="uil uil-users-alt"></span>
                                 Électeurs
                             </a>
                         </div>
                         <div class="nav-item">
-                        <a href="<?= $router->url('urneoverview',['id'=>$id])?>">
+                            <a href="<?= $router->url('urneoverview',['id'=>$id])?>">
                                 <span class="uil uil-box"></span>
                                 Urnes
                             </a>
                         </div>
                         <div class="nav-item">
-                        <a href="<?= $router->url("step1",['id'=>$id])?>">
+                            <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 <span class="uil uil-rocket"></span>
                                 Lancer
                             </a>
@@ -97,7 +97,7 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
                     <div class="nav-title">Votre compte</div>
                     <div class="nav-items">
                         <div class="nav-item">
-                            <a href="adminhome.html">
+                        <a href="<?= $router->url("adminhome")?>">
                                 <span class="uil uil-dashboard"></span>
                                 Dashboard
                             </a>
@@ -117,11 +117,11 @@ $electeurs = $etudiantTable->findEtudiantWithLimit($elementPerPage,$offset);
                         <div class="nav-item">
                             <a href="#">
                                 <span class="uil uil-envelope-exclamation"></span>
-                                support
+                                suppoort
                             </a>
                         </div>
                         <div class="nav-item">
-                        <a href="<?= $router->url('adminLogout')?>">
+                            <a href="<?= $router->url('adminLogout')?>">
                                 <span class="uil uil-signout"></span>
                                 Deconnexion
                             </a>

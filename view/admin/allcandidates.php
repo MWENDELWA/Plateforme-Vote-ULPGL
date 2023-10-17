@@ -22,24 +22,24 @@ $candidats = $electionTable->findAllCandidats($election);
 $tableEtudiant = new etudiantTable(connexion::getPdo());
 ?>
     <div class="content-wrap">
-        <div class="sidebar">
+    <div class="sidebar">
             <div class="logo">
                 <a href="adminhome.html">
-                    <img src="../../assets/img/app-logo.png" alt="logo">
+                    <img src="../assets/img/app-logo.png" alt="logo">
                 </a>
             </div>
             <div class="nav">
                 <div class="nav-block">
                     <div class="nav-title">Menu</div>
                     <div class="nav-items">
-                        <div class="nav-item">
+                        <div class="nav-item active">
                             <a href="<?= $router->url('viewelection',['id'=>$id])?>">
                                 <span class="uil uil-postcard"></span>
                                 Aperçu
                             </a>
                         </div>
                         <div class="nav-item">
-                            <a href="../election-settings/election-settings.html">
+                            <a href="<?= $router->url('settings',['id'=>$id])?>">
                                 <span class="uil uil-setting"></span>
                                 Paramètre
                             </a>
@@ -50,7 +50,7 @@ $tableEtudiant = new etudiantTable(connexion::getPdo());
                                 Poste
                             </a>
                         </div>
-                        <div class="nav-item active">
+                        <div class="nav-item">
                             <a href="<?= $router->url("createcandidat",['id'=>$id])?>">
                                 <span class="uil uil-user-plus"></span>
                                 Candidat(e)s
@@ -69,7 +69,7 @@ $tableEtudiant = new etudiantTable(connexion::getPdo());
                             </a>
                         </div>
                         <div class="nav-item">
-                        <a href="<?= $router->url("step1",['id'=>$id])?>">
+                            <a href="<?= $router->url("step1",['id'=>$id])?>">
                                 <span class="uil uil-rocket"></span>
                                 Lancer
                             </a>
@@ -86,7 +86,7 @@ $tableEtudiant = new etudiantTable(connexion::getPdo());
                     <div class="nav-title">Votre compte</div>
                     <div class="nav-items">
                         <div class="nav-item">
-                            <a href="<?= $router->url("adminhome")?>">
+                        <a href="<?= $router->url("adminhome")?>">
                                 <span class="uil uil-dashboard"></span>
                                 Dashboard
                             </a>
@@ -106,7 +106,7 @@ $tableEtudiant = new etudiantTable(connexion::getPdo());
                         <div class="nav-item">
                             <a href="#">
                                 <span class="uil uil-envelope-exclamation"></span>
-                                support
+                                suppoort
                             </a>
                         </div>
                         <div class="nav-item">
