@@ -38,5 +38,6 @@ $router->match("/","user/userlog-in","home")
         ->match("/admin-lancement-[i:id]","admin/electionlaunched","electionlunch")
         ->get("/admin-statistic-[i:id]","admin/statistics","statistics")
         ->match("/admin-settings-[i:id]","admin/settings","settings")
+        ->match("/admin-deleteElection-[i:id]","admin/deleteElection","delete")
         ->get("/error","e404",'error')
         ->run();

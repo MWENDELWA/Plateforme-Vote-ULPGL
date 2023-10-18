@@ -163,16 +163,16 @@ if(!empty($_POST)){
                     <div class="setting-tabs">
                         <ul class="tabs-head">
                             <li class="head-item state-active">
-                                <a href="election-settings.html">Élection</a>
+                                <a href="<?= $router->url('settings',['id'=>$id])?>">Élection</a>
                             </li>
                             <li class="head-item">
-                                <a href="date-settings.html">Dates</a>
+                                <a href="#">Dates</a>
                             </li>
                             <li class="head-item">
-                                <a href="result-settings.html">Résultats</a>
+                                <a href="#">Résultats</a>
                             </li>
                             <li class="head-item">
-                                <a href="delete-settings.html">Nettoyer / supprimer</a>
+                                <a href="<?= $router->url("delete",['id'=>$id])?>">Nettoyer / supprimer</a>
                             </li>
                         </ul>
                         <div class="tabs-body">
